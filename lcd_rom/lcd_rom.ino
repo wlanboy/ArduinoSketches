@@ -1,0 +1,271 @@
+#include <Wire.h>
+#include "rgb_lcd.h"
+rgb_lcd lcd;
+const int colorFull = 255;
+const int colorZero = 0;
+const int colorGrey = 100;
+bool updatelcd = true;
+
+#include <I2C_eeprom.h>
+I2C_eeprom ee(0x50);
+int eepromoffset = 61;
+
+//DataTypes
+typedef struct
+{
+  String one;
+  String two;
+}  server_type;
+
+const int recordlen = 1;
+server_type record[recordlen + 1];
+int recordnumber = 0;
+int line = 0;
+int charnumber = 0;
+int blocksize = 20;
+
+#include <CmdMessenger.h>
+CmdMessenger cmdMessenger = CmdMessenger(Serial);
+enum
+{
+  kAcknowledge, // Command to acknowledge that cmd was received
+  kError, // Command to report errors
+  readstring,
+  writestring,
+  readromt,
+  writeromt,
+  result
+};
+
+//Read
+//2,1,20;
+//Write
+//3,1,20,Hallo;
+//3,2,20,1357911131517190;
+//ROM
+//4,1,20;
+//4,2,20;
+//5,1,20,:-);
+//5,2,20,....................;
+void attachCommandCallbacks()
+{
+  // Attach callback methods
+  cmdMessenger.attach(OnUnknownCommand);
+  cmdMessenger.attach(readstring, readstrings);
+  cmdMessenger.attach(writestring, writestrings);
+  cmdMessenger.attach(readromt, readroms);
+  cmdMessenger.attach(writeromt, writeroms);
+}
+
+void OnUnknownCommand()
+{
+  Serial.println("unknown");
+  cmdMessenger.sendCmd(kError, "Command without attached callback");
+}
+void OnArduinoReady()
+{
+  cmdMessenger.sendCmd(kAcknowledge, "Arduino ready");
+}
+
+//SETUP drivers
+void setup() {
+  lcd.begin(16, 2);
+  //RED,GREEN,BLUE
+  lcd.setRGB(colorZero, colorZero, colorFull);
+
+  ee.begin();
+  //ee.setBlock(0, 0, blocksize);
+
+  Serial.begin(9600);
+  // Adds newline to every command
+  cmdMessenger.printLfCr();
+
+  // Attach my application's user-defined callback methods
+  attachCommandCallbacks();
+
+  // Send the status to the PC that says the Arduino has booted
+  cmdMessenger.sendCmd(kAcknowledge, "Arduino has started!");
+
+  initfromrom();
+}
+
+// Timeout handling
+long timeoutInterval = 3000; // 3 seconds
+unsigned long previousMillis = 0;
+
+// Returns if it has been more than interval (in ms) ago. Used for periodic actions
+bool hasExpired(unsigned long &prevTime, unsigned long interval) {
+  if (  millis() - prevTime > interval ) {
+    prevTime = millis();
+    return true;
+  }
+  else
+    return false;
+}
+
+//MAIN LOOP
+void loop() {
+
+  //Look for Serial Data
+  cmdMessenger.feedinSerialData();
+  if (hasExpired(previousMillis, timeoutInterval)) // Toggle every 2 secs
+  {
+    timeout();
+  }
+}
+
+void timeout()
+{
+  //update LCD
+  if (updatelcd) {
+    writeLCD();
+  }
+}
+
+void writeLCD()
+{
+  lcd.setCursor(0, 0);
+  lcd.print(record[recordnumber].one);
+
+  lcd.setCursor(0, 1);
+  lcd.print(record[recordnumber].two);
+
+  lcd.setRGB(colorGrey, colorGrey, colorGrey);
+  updatelcd = false;
+}
+
+void readstrings()
+{
+  //RED,GREEN,BLUE
+  lcd.setRGB(colorZero, colorZero, colorFull);
+  line = cmdMessenger.readInt16Arg();
+  charnumber = cmdMessenger.readInt16Arg();
+  String returnString;
+
+  switch (line) {
+    case 1:
+      returnString = record[recordnumber].one;
+      break;
+    case 2:
+      returnString = record[recordnumber].two;
+      break;
+  }
+
+  Serial.print("read ");
+  Serial.print(line);
+  Serial.print("\t");
+  Serial.print(returnString);
+  Serial.println();
+
+  cmdMessenger.sendCmdStart(result);
+  cmdMessenger.sendCmdArg(line);
+  cmdMessenger.sendCmdEnd();
+}
+
+void writestrings()
+{
+  //RED,GREEN,BLUE
+  lcd.setRGB(colorFull, colorZero, colorZero);
+
+  line = cmdMessenger.readInt16Arg();
+  charnumber = cmdMessenger.readInt16Arg();
+  char charBuf[charnumber + 1];
+  cmdMessenger.copyStringArg(charBuf, charnumber);
+
+  Serial.print("write ");
+  Serial.print(line);
+  Serial.print("\t");
+  Serial.print(charBuf);
+  Serial.println();
+
+  switch (line) {
+    case 1:
+      record[recordnumber].one = "                    ";
+      record[recordnumber].one = strdup(charBuf);
+      break;
+    case 2:
+      record[recordnumber].two = "                    ";
+      record[recordnumber].two = strdup(charBuf);
+      break;
+  }
+
+  cmdMessenger.sendCmdStart(result);
+  cmdMessenger.sendCmdArg(line);
+  cmdMessenger.sendCmdEnd();
+
+  updatelcd = true;
+}
+
+void initfromrom() {
+  char charBuf[21];
+  ee.readBlock(0 + eepromoffset, (uint8_t *) &charBuf, blocksize);
+  record[recordnumber].one = strdup(charBuf);
+  char charBuf2[21];
+  ee.readBlock(21 + eepromoffset, (uint8_t *) &charBuf2, blocksize);
+  record[recordnumber].two = strdup(charBuf2);
+
+  updatelcd = true;
+}
+
+void readroms()
+{
+  //RED,GREEN,BLUE
+  lcd.setRGB(colorZero, colorFull, colorZero);
+
+  line = cmdMessenger.readInt16Arg();
+  line --;
+  int addr = line + (line * (blocksize - 1));
+  charnumber = cmdMessenger.readInt16Arg();
+  char charBuf[charnumber + 1];
+
+  ee.readBlock(addr + eepromoffset, (uint8_t *) &charBuf, blocksize);
+
+  Serial.print("read ");
+  Serial.print(line);
+  Serial.print("\t");
+  Serial.print(charBuf);
+  Serial.println();
+
+  cmdMessenger.sendCmdStart(result);
+  cmdMessenger.sendCmdArg(line);
+  cmdMessenger.sendCmdEnd();
+}
+
+void writeroms()
+{
+  //RED,GREEN,BLUE
+  lcd.setRGB(colorFull, colorZero, colorZero);
+
+  line = cmdMessenger.readInt16Arg();
+  line --;
+  int addr = line + (line * (blocksize));
+  charnumber = cmdMessenger.readInt16Arg();
+  char charBuf[charnumber + 1];
+  cmdMessenger.copyStringArg(charBuf, charnumber);
+
+  Serial.print("write ");
+  Serial.print(line);
+  Serial.print("\t");
+  Serial.print(charBuf);
+  Serial.println();
+
+  line++;
+  switch (line) {
+    case 1:
+      record[recordnumber].one = "                    ";
+      record[recordnumber].one = strdup(charBuf);
+      break;
+    case 2:
+      record[recordnumber].two = "                    ";
+      record[recordnumber].two = strdup(charBuf);
+      break;
+  }
+
+  ee.writeBlock(addr + eepromoffset, (uint8_t *) &charBuf, blocksize);
+
+  cmdMessenger.sendCmdStart(result);
+  cmdMessenger.sendCmdArg(line);
+  cmdMessenger.sendCmdEnd();
+
+  updatelcd = true;
+}
