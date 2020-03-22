@@ -14,4 +14,5 @@ List of Arduino Uno Sketches
 * LiquidCrystal_I2C
 * RTC_DS1307-master
 * TimerOne-r11
+* I2C eeprom
 * VirtualWire
