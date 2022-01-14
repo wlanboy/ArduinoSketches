@@ -78,21 +78,22 @@ void TimeUpdate(void)
   if (lastminutes != minute) {
     char buffer[16];
     sprintf(buffer, "%d.%d.%d", days, month, year);
-    Serial.println(buffer);
 
     char buffer2[16];
     sprintf(buffer2, "%d:%d", hour, minute);
-    Serial.println(buffer2);
     lastminutes = minute;
 
     lcd.backlight();
-    writeToLCD(buffer);
-    writeToLCD(buffer2);
+    writeToLCD(buffer, true);
+    writeToLCD(buffer2, true);
   }
 }
 
-void writeToLCD(String text) {
-  if (currentLine > 4) {
+void writeToLCD(String text, bool withserial) {
+  if (withserial) {
+    Serial.println(text);
+  }
+  if (currentLine > 1) {
     lcd.clear();
     currentLine = 0;
   }
