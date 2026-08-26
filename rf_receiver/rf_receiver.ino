@@ -39,5 +39,5 @@ void writeLCD(String message)
   if (line > 3) {
     line = 0;
   }
-  Serial.println(str);
+  Serial.println(message);
 }
