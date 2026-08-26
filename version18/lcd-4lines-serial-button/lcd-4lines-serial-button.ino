@@ -46,7 +46,7 @@ void loop() {
       {
         Serial.println("String found");
         //stringbuffer[bufferCounter] = '\0';
-        for (int i = bufferCounter - 1; i <= sizeof(stringbuffer); i++) {
+        for (int i = bufferCounter - 1; i < sizeof(stringbuffer); i++) {
           stringbuffer[i] = ' ';
         }
         stringbuffer[sizeof(stringbuffer) - 1] = '\0';
