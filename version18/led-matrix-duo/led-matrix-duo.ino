@@ -62,15 +62,15 @@ void big() {
     for (uint8_t y=0; y<matrix.height(); y++) {
       for (uint8_t x=0; x< matrix.width(); x++) {
         matrix.setPixel(x, y);
-        matrix.writeScreen();
       }
+      matrix.writeScreen();
     }
 
     for (uint8_t y=0; y<matrix.height(); y++) {
       for (uint8_t x=0; x< matrix.width(); x++) {
         matrix.clrPixel(x, y);
-        matrix.writeScreen();
       }
+      matrix.writeScreen();
     }
   }
 }
