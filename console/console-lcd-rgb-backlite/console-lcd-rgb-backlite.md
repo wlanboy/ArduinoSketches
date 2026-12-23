@@ -14,9 +14,11 @@ eine Eingabe erst beim Zeilenende aus und antwortet dann mit `OK`.
 | `3` | nur die Farbe wechseln, der Text bleibt stehen |
 | `Hallo` | Text anzeigen, die Farbe bleibt |
 | `2 ` (Ziffer und Leerzeichen) | Farbe wechseln und Text löschen |
+| `0` | Licht aus, der Text bleibt stehen |
 
 | Ziffer | Farbe |
 |---|---|
+| 0 | Licht aus |
 | 1 | Rot |
 | 2 | Grün |
 | 3 | Blau |
@@ -26,6 +28,8 @@ eine Eingabe erst beim Zeilenende aus und antwortet dann mit `OK`.
 | 7 | Orange |
 | 8 | Violett |
 | 9 | Weiß |
+
+Nach `0` bleibt das Licht aus, bis eine Eingabe mit `1` bis `9` beginnt.
 
 Jeder neue Text ersetzt den alten. Nach 16 Zeichen geht es in der zweiten Zeile weiter, ab 32 Zeichen schneidet
 der Sketch ab. Beginnt der Text selbst mit einer Ziffer, muss die Farbe davor stehen, zum Beispiel `9 24 Grad`.

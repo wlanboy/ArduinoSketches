@@ -4,8 +4,9 @@
 const uint8_t COLS = 16;
 const uint8_t ROWS = 2;
 
-// Farben für die Ziffern 1 bis 9 (Rot, Grün, Blau)
-const uint8_t COLORS[9][3] = {
+// Farben für die Ziffern 0 bis 9 (Rot, Grün, Blau)
+const uint8_t COLORS[10][3] = {
+  {0, 0, 0},       // 0 Licht aus
   {255, 0, 0},     // 1 Rot
   {0, 255, 0},     // 2 Grün
   {0, 0, 255},     // 3 Blau
@@ -27,7 +28,7 @@ void setup() {
   Serial.begin(9600);
   lcd.begin(COLS, ROWS);
   lcd.print(F("Bereit"));
-  Serial.println(F("Bereit. Eingabe: <Farbe 1-9><Text>, z. B. 1Hallo"));
+  Serial.println(F("Bereit. Eingabe: <Farbe 0-9><Text>, z. B. 1Hallo"));
 }
 
 void loop() {
@@ -47,8 +48,8 @@ void loop() {
 }
 
 void handleLine(const char *text) {
-  if (text[0] >= '1' && text[0] <= '9') {
-    const uint8_t *color = COLORS[text[0] - '1'];
+  if (text[0] >= '0' && text[0] <= '9') {
+    const uint8_t *color = COLORS[text[0] - '0'];
     lcd.setRGB(color[0], color[1], color[2]);
     text++;
     // Nur eine Ziffer: Farbe wechseln, Text stehen lassen
