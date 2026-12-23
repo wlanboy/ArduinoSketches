@@ -23,6 +23,7 @@ bekannt, die Verkabelung.
 | [i2c_eeprom](i2c_eeprom/i2c_eeprom.md) | Testet ein I2C-EEPROM: Größe ermitteln, Inhalt auslesen und die ersten 320 Bytes löschen. | [.ino](i2c_eeprom/i2c_eeprom.ino) |
 | [lcd_command](lcd_command/lcd_command.md) | Beschreibt ein I2C-LCD (20x4) über serielle Kommandos per CmdMessenger. | [.ino](lcd_command/lcd_command.ino) |
 | [lcd_rom](lcd_rom/lcd_rom.md) | Grove-RGB-LCD, dessen zwei Zeilen per CmdMessenger gesetzt und in einem I2C-EEPROM gespeichert werden. | [.ino](lcd_rom/lcd_rom.ino) |
+| [radio/lcd-radio](radio/lcd-radio/lcd-radio.md) | FM-Radio (RDA5807) mit Taster, Drehregler und Steuerung über die serielle Konsole, Anzeige auf einem Grove-RGB-LCD. | [.ino](radio/lcd-radio/lcd-radio.ino) |
 | [rf_receiver](rf_receiver/rf_receiver.md) | Empfängt Nachrichten über ein 433-MHz-Modul (VirtualWire) und zeigt sie auf einem I2C-LCD an. | [.ino](rf_receiver/rf_receiver.ino) |
 | [rf_sender](rf_sender/rf_sender.md) | Sendet Texte vom PC über ein 433-MHz-Modul (VirtualWire), gesteuert per CmdMessenger. | [.ino](rf_sender/rf_sender.ino) |
 | [version18/2buttons-3leds](version18/2buttons-3leds/2buttons-3leds.md) | Zwei Taster schalten zwischen einer roten, grünen und blauen LED weiter. | [.ino](version18/2buttons-3leds/2buttons-3leds.ino) |
@@ -42,6 +43,7 @@ unterscheiden sich über ihre Adresse.
 
 | Gerät | I2C-Adresse |
 |---|---|
+| FM-Radio (RDA5807) | `0x10` |
 | LCD mit I2C-Adapter (PCF8574) | `0x27` |
 | I2C-EEPROM (24LCxx) | `0x50` |
 | Adafruit LED Backpack 8x8 | `0x70` |
@@ -53,7 +55,7 @@ unterscheiden sich über ihre Adresse.
 ### Benötigte Bibliotheken
 
 * [CmdMessenger](https://github.com/thijse/Arduino-CmdMessenger): serielles Kommandoprotokoll (lcd_command, lcd_rom, rf_sender)
-* [Grove_LCD_RGB_Backlight](https://github.com/Seeed-Studio/Grove_LCD_RGB_Backlight) (`rgb_lcd.h`): RGB-LCD von Grove (lcd_rom, rtc-timer-lcd, console-lcd-rgb-backlite)
+* [Grove_LCD_RGB_Backlight](https://github.com/Seeed-Studio/Grove_LCD_RGB_Backlight) (`rgb_lcd.h`): RGB-LCD von Grove (lcd_rom, rtc-timer-lcd, console-lcd-rgb-backlite, lcd-radio)
 * [Grove_4Digital_Display](https://github.com/Seeed-Studio/Grove_4Digital_Display) (`TM1637.h`): 4-stelliges 7-Segment-Display (rtc-timer-lcd)
 * [RTC_DS1307](https://github.com/Seeed-Studio/RTC_DS1307) (`DS1307.h`): Echtzeituhr (time-read, rtc-timer-lcd, lcd-4lines-serial-button)
 * [I2C_EEPROM](https://github.com/RobTillaart/I2C_EEPROM): I2C-EEPROM-Zugriff (i2c_eeprom, lcd_rom)
