@@ -122,13 +122,20 @@ void timeout()
   }
 }
 
+void printLine(uint8_t row, const String &text)
+{
+  lcd.setCursor(0, row);
+  lcd.print(text);
+  // overwrite leftovers of a previous, longer text
+  for (int i = text.length(); i < 16; i++) {
+    lcd.print(' ');
+  }
+}
+
 void writeLCD()
 {
-  lcd.setCursor(0, 0);
-  lcd.print(record[recordnumber].one);
-
-  lcd.setCursor(0, 1);
-  lcd.print(record[recordnumber].two);
+  printLine(0, record[recordnumber].one);
+  printLine(1, record[recordnumber].two);
 
   lcd.setRGB(colorGrey, colorGrey, colorGrey);
   updatelcd = false;
@@ -180,12 +187,10 @@ void writestrings()
 
   switch (line) {
     case 1:
-      record[recordnumber].one = "                    ";
-      record[recordnumber].one = strdup(charBuf);
+      record[recordnumber].one = charBuf;
       break;
     case 2:
-      record[recordnumber].two = "                    ";
-      record[recordnumber].two = strdup(charBuf);
+      record[recordnumber].two = charBuf;
       break;
   }
 
@@ -196,13 +201,21 @@ void writestrings()
   updatelcd = true;
 }
 
+// EEPROM address of line 1 or 2
+int romAddress(int line)
+{
+  return (line - 1) * (blocksize + 1) + eepromoffset;
+}
+
 void initfromrom() {
-  char charBuf[21];
-  ee.readBlock(0 + eepromoffset, (uint8_t *) &charBuf, blocksize);
-  record[recordnumber].one = strdup(charBuf);
-  char charBuf2[21];
-  ee.readBlock(21 + eepromoffset, (uint8_t *) &charBuf2, blocksize);
-  record[recordnumber].two = strdup(charBuf2);
+  char charBuf[blocksize + 1];
+  ee.readBlock(romAddress(1), (uint8_t *) charBuf, blocksize);
+  charBuf[blocksize] = '\0';
+  record[recordnumber].one = charBuf;
+
+  ee.readBlock(romAddress(2), (uint8_t *) charBuf, blocksize);
+  charBuf[blocksize] = '\0';
+  record[recordnumber].two = charBuf;
 
   updatelcd = true;
 }
@@ -213,12 +226,11 @@ void readroms()
   lcd.setRGB(colorZero, colorFull, colorZero);
 
   line = cmdMessenger.readInt16Arg();
-  line --;
-  int addr = line + (line * (blocksize - 1));
   charnumber = cmdMessenger.readInt16Arg();
-  char charBuf[charnumber + 1];
+  char charBuf[blocksize + 1];
 
-  ee.readBlock(addr + eepromoffset, (uint8_t *) &charBuf, blocksize);
+  ee.readBlock(romAddress(line), (uint8_t *) charBuf, blocksize);
+  charBuf[blocksize] = '\0';
 
   Serial.print("read ");
   Serial.print(line);
@@ -237,11 +249,11 @@ void writeroms()
   lcd.setRGB(colorFull, colorZero, colorZero);
 
   line = cmdMessenger.readInt16Arg();
-  line --;
-  int addr = line + (line * (blocksize));
   charnumber = cmdMessenger.readInt16Arg();
-  char charBuf[charnumber + 1];
-  cmdMessenger.copyStringArg(charBuf, charnumber);
+  // always blocksize bytes are written to the EEPROM, so the buffer must be at least that large
+  char charBuf[blocksize + 1];
+  memset(charBuf, 0, sizeof(charBuf));
+  cmdMessenger.copyStringArg(charBuf, min(charnumber, blocksize + 1));
 
   Serial.print("write ");
   Serial.print(line);
@@ -249,19 +261,16 @@ void writeroms()
   Serial.print(charBuf);
   Serial.println();
 
-  line++;
   switch (line) {
     case 1:
-      record[recordnumber].one = "                    ";
-      record[recordnumber].one = strdup(charBuf);
+      record[recordnumber].one = charBuf;
       break;
     case 2:
-      record[recordnumber].two = "                    ";
-      record[recordnumber].two = strdup(charBuf);
+      record[recordnumber].two = charBuf;
       break;
   }
 
-  ee.writeBlock(addr + eepromoffset, (uint8_t *) &charBuf, blocksize);
+  ee.writeBlock(romAddress(line), (uint8_t *) charBuf, blocksize);
 
   cmdMessenger.sendCmdStart(result);
   cmdMessenger.sendCmdArg(line);
