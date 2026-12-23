@@ -19,11 +19,12 @@ void setup() {
 
 void loop()
 {
-  uint8_t buf[VW_MAX_MESSAGE_LEN];
+  uint8_t buf[VW_MAX_MESSAGE_LEN + 1];
   uint8_t buflen = VW_MAX_MESSAGE_LEN;
   if (vw_get_message(buf, &buflen)) // non-blocking I/O
   {
-    // Message with a good checksum received
+    // Message with a good checksum received, the sender does not transmit the terminating null
+    buf[buflen] = '\0';
     String str = (char*)buf;
     writeLCD(str);
   }
