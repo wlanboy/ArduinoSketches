@@ -118,7 +118,7 @@ void writeToLCD(String text, bool withserial) {
   if (withserial) {
     Serial.println(text);
   }
-  if (currentLine > 4) {
+  if (currentLine > 3) {
     lcd.clear();
     currentLine = 0;
   }
