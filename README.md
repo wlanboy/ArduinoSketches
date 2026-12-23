@@ -18,6 +18,7 @@ bekannt, die Verkabelung.
 | [clock/display_scan](clock/display_scan/display_scan.md) | Sucht das 4-stellige 7-Segment-Display (TM1637) an D2 bis D9 und schaltet alle Segmente ein. | [.ino](clock/display_scan/display_scan.ino) |
 | [clock/i2c_scan](clock/i2c_scan/i2c_scan.md) | Listet die Adressen aller Bausteine am I2C-Bus seriell auf und meldet blockierte Leitungen. | [.ino](clock/i2c_scan/i2c_scan.ino) |
 | [clock/time](clock/time/time.md) | Uhr für den Seeeduino Lotus mit RTC (DS1307) und 4-stelligem 7-Segment-Display (TM1637). | [.ino](clock/time/time.ino) |
+| [console/console-lcd-rgb-backlite](console/console-lcd-rgb-backlite/console-lcd-rgb-backlite.md) | Zeigt Texte vom PC auf einem Grove-RGB-LCD (16x2), die erste Ziffer (1-9) wählt die Farbe. | [.ino](console/console-lcd-rgb-backlite/console-lcd-rgb-backlite.ino) |
 | [game_of_life](game_of_life/game_of_life/game_of_life.md) | Conways Game of Life auf einer 8x8-LED-Matrix (Adafruit LED Backpack). | [.ino](game_of_life/game_of_life/game_of_life.ino) |
 | [i2c_eeprom](i2c_eeprom/i2c_eeprom.md) | Testet ein I2C-EEPROM: Größe ermitteln, Inhalt auslesen und die ersten 320 Bytes löschen. | [.ino](i2c_eeprom/i2c_eeprom.ino) |
 | [lcd_command](lcd_command/lcd_command.md) | Beschreibt ein I2C-LCD (20x4) über serielle Kommandos per CmdMessenger. | [.ino](lcd_command/lcd_command.ino) |
@@ -52,7 +53,7 @@ unterscheiden sich über ihre Adresse.
 ### Benötigte Bibliotheken
 
 * [CmdMessenger](https://github.com/thijse/Arduino-CmdMessenger): serielles Kommandoprotokoll (lcd_command, lcd_rom, rf_sender)
-* [Grove_LCD_RGB_Backlight](https://github.com/Seeed-Studio/Grove_LCD_RGB_Backlight) (`rgb_lcd.h`): RGB-LCD von Grove (lcd_rom, rtc-timer-lcd)
+* [Grove_LCD_RGB_Backlight](https://github.com/Seeed-Studio/Grove_LCD_RGB_Backlight) (`rgb_lcd.h`): RGB-LCD von Grove (lcd_rom, rtc-timer-lcd, console-lcd-rgb-backlite)
 * [Grove_4Digital_Display](https://github.com/Seeed-Studio/Grove_4Digital_Display) (`TM1637.h`): 4-stelliges 7-Segment-Display (rtc-timer-lcd)
 * [RTC_DS1307](https://github.com/Seeed-Studio/RTC_DS1307) (`DS1307.h`): Echtzeituhr (time-read, rtc-timer-lcd, lcd-4lines-serial-button)
 * [I2C_EEPROM](https://github.com/RobTillaart/I2C_EEPROM): I2C-EEPROM-Zugriff (i2c_eeprom, lcd_rom)
@@ -67,6 +68,21 @@ unterscheiden sich über ihre Adresse.
 Die Bibliotheken von Seeed (Grove) und andere Bibliotheken mit gleichem Header-Namen sind nicht
 austauschbar. `TM1637.h` von avishorp und `DHT.h` von Adafruit haben eine andere API als die hier verwendeten
 Seeed-Versionen.
+
+## CI
+
+GitHub Actions kompiliert bei jedem Pull Request die geänderten Sketches. Ändert sich die CI selbst, sind es
+alle. Von Hand gestartet (*Actions > Sketches kompilieren > Run workflow*) kompiliert der Workflow die
+angegebenen Ordner oder ohne Angabe alle Sketches. Lokal läuft dasselbe Skript [ci/compile.sh](ci/compile.sh):
+
+```bash
+ci/compile.sh                   # alle Sketches
+ci/compile.sh clock/time        # nur dieser Ordner
+ci/compile.sh --changed master  # nur Änderungen gegenüber master
+```
+
+Neue Sketches findet das Skript selbst. Sketches unter `clock` kompiliert es für den Seeeduino Lotus, alle
+anderen für den Arduino Uno. Eine neue Bibliothek muss mit Version in die Liste `LIBRARIES` im Skript.
 
 ## Lizenz
 

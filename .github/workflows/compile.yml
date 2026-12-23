@@ -1,0 +1,46 @@
+name: Sketches kompilieren
+
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      sketches:
+        description: "Ordner, mit Leerzeichen getrennt (leer: alle Sketches)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CI_DIR: /home/runner/arduino-ci
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Bei Pull Requests ist HEAD der Merge-Commit und HEAD^1 der Zielbranch.
+          fetch-depth: 2
+
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ${{ env.CI_DIR }}/arduino-cli
+            ${{ env.CI_DIR }}/data
+            ${{ env.CI_DIR }}/user
+            ${{ env.CI_DIR }}/stamp
+          key: arduino-${{ runner.os }}-${{ hashFiles('ci/compile.sh') }}
+
+      - name: Geänderte Sketches kompilieren
+        if: github.event_name == 'pull_request'
+        run: ci/compile.sh --changed HEAD^1
+
+      - name: Ausgewählte Sketches kompilieren
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          SKETCHES: ${{ inputs.sketches }}
+        run: |
+          read -ra sketches <<<"$SKETCHES"
+          ci/compile.sh "${sketches[@]}"
