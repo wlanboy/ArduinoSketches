@@ -15,6 +15,7 @@ bekannt, die Verkabelung.
 | Sketch | Beschreibung | Code |
 |---|---|---|
 | [Clabber](Clabber/Clabber.md) | Klatschschalter, der Klatscher über einen Geräuschsensor an A1 erkennt. | [.ino](Clabber/Clabber.ino) |
+| [clock/display_scan](clock/display_scan/display_scan.md) | Sucht das 4-stellige 7-Segment-Display (TM1637) an D2 bis D9 und schaltet alle Segmente ein. | [.ino](clock/display_scan/display_scan.ino) |
 | [clock/i2c_scan](clock/i2c_scan/i2c_scan.md) | Listet die Adressen aller Bausteine am I2C-Bus seriell auf und meldet blockierte Leitungen. | [.ino](clock/i2c_scan/i2c_scan.ino) |
 | [clock/time](clock/time/time.md) | Uhr für den Seeeduino Lotus mit RTC (DS1307) und 4-stelligem 7-Segment-Display (TM1637). | [.ino](clock/time/time.ino) |
 | [game_of_life](game_of_life/game_of_life/game_of_life.md) | Conways Game of Life auf einer 8x8-LED-Matrix (Adafruit LED Backpack). | [.ino](game_of_life/game_of_life/game_of_life.ino) |
