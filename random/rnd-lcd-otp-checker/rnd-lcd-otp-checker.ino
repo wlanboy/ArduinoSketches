@@ -15,8 +15,9 @@ const uint8_t DEBOUNCE_MS = 30;
 
 // 32 Zeichen ohne I, O, 0 und 1. Bei 32 Zeichen reichen genau 5 Bit pro Zeichen, alle sind gleich wahrscheinlich.
 const char ALPHABET[] = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-const uint8_t PASSWORD_LENGTH = 10;
+const uint8_t PASSWORD_LENGTH = 10; // Gilt auch für den Token
 char password[PASSWORD_LENGTH + 1];
+char token[PASSWORD_LENGTH + 1];
 
 // Entropie-Pool: Messwerte kommen in die Wörter 4 bis 11, danach mischt die ChaCha20-Permutation alles durch.
 // Die Startwerte sind die ChaCha-Konstanten, denn aus lauter Nullen würden beim Mischen wieder Nullen.
@@ -24,6 +25,7 @@ uint32_t pool[16] = {0x61707865, 0x3320646e, 0x79622d32, 0x6b206574};
 
 uint32_t generatedAt = 0;
 uint8_t shownSeconds = 0;
+bool lightOn = true;
 
 bool buttonHeld = false;
 uint32_t lastHighAt = 0;
@@ -56,10 +58,13 @@ void loop() {
 }
 
 // Sammelt Zeichen bis zum Zeilenende, Leerzeichen und Groß-/Kleinschreibung sind egal.
+// Ein # schaltet sofort das Licht um und gehört nie zum Passwort.
 void readSerial() {
   while (Serial.available() > 0) {
     char c = Serial.read();
-    if (c == '\n' || c == '\r') {
+    if (c == '#') {
+      toggleLight();
+    } else if (c == '\n' || c == '\r') {
       if (lineLength == 0) continue; // Leere Zeile oder zweites Zeichen von CR+LF
       line[lineLength] = '\0';
       lineLength = 0;
@@ -70,10 +75,17 @@ void readSerial() {
   }
 }
 
-// Ein richtiges Passwort ist damit verbraucht und wird sofort ersetzt.
+void toggleLight() {
+  lightOn = !lightOn;
+  if (lightOn) lcd.backlight();
+  else lcd.noBacklight();
+}
+
+// Bei richtigem Passwort geht der zugehörige Token zurück. Danach sind beide verbraucht und werden ersetzt.
 void checkPassword() {
   if (strcmp(line, password) == 0) {
-    Serial.println(F("OK"));
+    Serial.print(F("OK "));
+    Serial.println(token);
     newPassword();
   } else {
     Serial.println(F("Falsch oder abgelaufen"));
@@ -93,18 +105,28 @@ bool buttonPressed() {
   return false;
 }
 
-void newPassword() {
-  collectNoise(FRESH_ROUNDS);
-
+// Füllt target mit PASSWORD_LENGTH zufälligen Zeichen und mischt den Pool danach für die nächste Entnahme.
+void randomText(char *target) {
   for (uint8_t i = 0; i < PASSWORD_LENGTH; i++) {
     // Zwei Zeichen pro Wort, damit das Passwort nur einen Teil des Pools verwendet
     uint8_t index = (pool[4 + i / 2] >> (i % 2 * 5)) & 31;
-    password[i] = ALPHABET[index];
+    target[i] = ALPHABET[index];
   }
+  target[PASSWORD_LENGTH] = '\0';
   mixPool();
+}
+
+// Erzeugt Passwort und Token gemeinsam und startet die Gültigkeit neu.
+void newPassword() {
+  collectNoise(FRESH_ROUNDS);
+  randomText(password);
+  randomText(token);
 
   lcd.setCursor(0, 1);
   lcd.print(password);
+  lcd.setCursor(0, 3);
+  lcd.print(F("Token: "));
+  lcd.print(token);
 
   generatedAt = millis();
   shownSeconds = 0; // Erzwingt eine neue Anzeige der Restzeit

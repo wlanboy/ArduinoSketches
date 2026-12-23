@@ -10,11 +10,13 @@ lässt sich prüfen, ob ein Passwort stimmt.
 OTP Generator
 K7WMX2RPAF
 Restzeit: 42 s
+Token: 9HTB4ZKWEN
 ```
 
-Die vierte Zeile bleibt leer. Ein Druck auf den Taster startet auch die 60 Sekunden neu.
+Der Token ist ein zweiter Zufallswert mit 10 Zeichen. Er wechselt immer zusammen mit dem Passwort. Die
+Konsole schickt ihn zurück, wenn das Passwort stimmt. Ein Druck auf den Taster startet auch die 60 Sekunden neu.
 
-## Passwort prüfen
+## Konsole
 
 Im seriellen Monitor der Arduino IDE 9600 Baud und als Zeilenende *Neue Zeile* einstellen, dann das Passwort
 eintippen und abschicken. Groß- und Kleinschreibung sowie Leerzeichen spielen keine Rolle.
@@ -22,10 +24,14 @@ eintippen und abschicken. Groß- und Kleinschreibung sowie Leerzeichen spielen k
 | Antwort | Bedeutung |
 |---|---|
 | `Bereit, Passwort eingeben` | der Sketch ist gestartet |
-| `OK` | das Passwort stimmt, ist damit verbraucht und wird sofort durch ein neues ersetzt |
+| `OK 9HTB4ZKWEN` | das Passwort stimmt, dahinter steht der zugehörige Token. Beide sind damit verbraucht und werden sofort ersetzt |
 | `Falsch oder abgelaufen` | das Passwort passt nicht zum aktuellen, dieses bleibt gültig |
 
-Der Sketch gibt das Passwort selbst nie seriell aus. Beim Öffnen des Monitors startet der Uno neu und zeigt ein
+Ein `#` schaltet die Hintergrundbeleuchtung aus, das nächste `#` schaltet sie wieder ein. Passwort und Restzeit
+laufen dabei normal weiter.
+
+Ein Programm auf dem PC kann den Token aus der `OK`-Zeile lesen. Der Sketch gibt das Passwort selbst nie seriell
+aus. Beim Öffnen des Monitors startet der Uno neu und zeigt ein
 neues Passwort.
 
 ## Funktionsweise
