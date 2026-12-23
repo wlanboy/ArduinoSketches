@@ -96,19 +96,22 @@ void timeout()
   writeLCD();
 }
 
+void printLine(uint8_t row, const String &text)
+{
+  lcd.setCursor(0, row);
+  lcd.print(text);
+  // overwrite leftovers of a previous, longer text
+  for (int i = text.length(); i < 20; i++) {
+    lcd.print(' ');
+  }
+}
+
 void writeLCD()
 {
-  lcd.setCursor(0, 0);
-  lcd.print(record[recordnumber].one);
-
-  lcd.setCursor(0, 1);
-  lcd.print(record[recordnumber].two);
-
-  lcd.setCursor(0, 2);
-  lcd.print(record[recordnumber].three);
-
-  lcd.setCursor(0, 3);
-  lcd.print(record[recordnumber].four);
+  printLine(0, record[recordnumber].one);
+  printLine(1, record[recordnumber].two);
+  printLine(2, record[recordnumber].three);
+  printLine(3, record[recordnumber].four);
 }
 
 void readstrings()
@@ -160,16 +163,16 @@ void writestrings()
 
   switch (line) {
     case 1:
-      record[recordnumber].one = strdup(charBuf);
+      record[recordnumber].one = charBuf;
       break;
     case 2:
-      record[recordnumber].two = strdup(charBuf);
+      record[recordnumber].two = charBuf;
       break;
     case 3:
-      record[recordnumber].three = strdup(charBuf);
+      record[recordnumber].three = charBuf;
       break;
     case 4:
-      record[recordnumber].four = strdup(charBuf);
+      record[recordnumber].four = charBuf;
       break;
   }
 
