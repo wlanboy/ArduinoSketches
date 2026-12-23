@@ -75,20 +75,31 @@ braucht keine zusätzliche Boardverwalter-URL.
 4. Unter *Werkzeuge > Board > Arduino AVR Boards* den Eintrag *Arduino Uno* wählen.
 5. Unter *Werkzeuge > Port* den Port des Arduino wählen, zum Beispiel `/dev/ttyACM0`.
 
-### Boards von Seeed Studio
+### Boards anderer Hersteller
 
-Boards von Seeed Studio, zum Beispiel Seeeduino, findet die Board-Verwaltung erst mit einer zusätzlichen URL.
-Seeed verteilt die Pakete auf zwei Listen:
+Boards von SparkFun, Adafruit und Seeed Studio findet die Board-Verwaltung erst mit einer zusätzlichen URL. Für
+die Sketches in diesem Repository ist das nicht nötig.
 
-| Liste | Boards | URL |
-|---|---|---|
-| Aktuell | SAMD (z. B. XIAO M0, Wio Terminal), nRF52, i.MX RT | `https://files.seeedstudio.com/arduino/package_seeeduino_boards_index.json` |
-| Legacy | ältere Boards: Seeeduino AVR (z. B. V3, V4, Lotus, Nano), Stalker V3, Wio LTE, Wio Link, RePhone, LinkIt ONE | `https://raw.githubusercontent.com/Seeed-Studio/Seeed_Platform/master/package_legacy_seeeduino_boards_index.json` |
+| Liste | Boards (Auswahl) |
+|---|---|
+| SparkFun | RedBoard, Pro Micro, LilyPad USB Plus, SAMD21, SAMD51, ESP32 Thing, Artemis |
+| Adafruit | Feather, Metro, Trinket, ItsyBitsy, Gemma, Circuit Playground |
+| Seeed Studio | XIAO M0, Wio Terminal, weitere Boards mit SAMD, nRF52 und i.MX RT |
+| Seeed Studio (Legacy) | ältere Boards: Seeeduino V3, V4, Lotus, Nano, Stalker V3, Wio LTE, Wio Link, RePhone, LinkIt ONE |
 
 1. *Datei > Einstellungen* öffnen.
-2. Unter *Zusätzliche Boardverwalter-URLs* die passende URL eintragen und mit *OK* bestätigen. Beide
-   Listen lassen sich zusammen nutzen, jede URL steht dann in einer eigenen Zeile.
-3. In der Board-Verwaltung nach `Seeed` suchen und das Paket für das eigene Board installieren.
+2. Unter *Zusätzliche Boardverwalter-URLs* die passenden URLs eintragen, jede in einer eigenen Zeile, und mit
+   *OK* bestätigen. Alle vier lassen sich zusammen nutzen, in der Reihenfolge der Tabelle:
+
+   ```text
+   https://raw.githubusercontent.com/sparkfun/Arduino_Boards/main/IDE_Board_Manager/package_sparkfun_index.json
+   https://adafruit.github.io/arduino-board-index/package_adafruit_index.json
+   https://files.seeedstudio.com/arduino/package_seeeduino_boards_index.json
+   https://raw.githubusercontent.com/Seeed-Studio/Seeed_Platform/master/package_legacy_seeeduino_boards_index.json
+   ```
+
+3. In der Board-Verwaltung nach `SparkFun`, `Adafruit` oder `Seeed` suchen und das Paket für das eigene Board
+   installieren.
 
 ## Bibliotheken installieren
 
@@ -113,6 +124,28 @@ die Sketches zu installieren, die man benutzen will.
 | Adafruit Unified Sensor | Adafruit | `Adafruit_Sensor.h` | waether-oled |
 
 `Wire.h` gehört zum Board-Paket. Clabber, 2buttons-3leds und empty brauchen keine zusätzlichen Bibliotheken.
+
+### Abhängigkeiten und weitere Bibliotheken
+
+Diese Bibliotheken bindet kein Sketch direkt ein. Die IDE installiert sie mit, wenn man bei den Abhängigkeiten
+*Alle installieren* wählt:
+
+| Name im Bibliotheksverwalter | Autor | Gebraucht von |
+|---|---|---|
+| Adafruit BusIO | Adafruit | Adafruit GFX Library, Adafruit BMP085 Library, RTClib |
+| RTClib | Adafruit | Adafruit LED Backpack Library |
+| Adafruit GPS Library | Adafruit | Adafruit LED Backpack Library |
+| WaveHC | William Greiman | Adafruit LED Backpack Library |
+| Adafruit ILI9341 | Adafruit | WaveHC |
+| Adafruit STMPE610 | Adafruit | Adafruit ILI9341 |
+| Adafruit TouchScreen | Adafruit | Adafruit ILI9341 |
+
+Zwei weitere Bibliotheken sind optional:
+
+| Name im Bibliotheksverwalter | Autor | Header | Zweck |
+|---|---|---|---|
+| Grove - OLED Display 0.96 | Seeed Studio | `SeeedOLED.h` | OLED-Ausgabe in waether-oled, dort auskommentiert |
+| CmdParser | Pascal Vizeli | `CmdParser.hpp` | Kommandos auswerten, in keinem Sketch benutzt. Ersetzt CmdMessenger nicht. |
 
 ### VirtualWire als ZIP einbinden
 
