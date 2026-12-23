@@ -1,6 +1,10 @@
 # ArduinoSketches
 
-Sammlung von Arduino Sketches (überwiegend für Arduino Uno), gesammelt für verschiedene Sensoren, Displays und Funkmodule.
+Sammlung von Arduino-Sketches für verschiedene Sensoren, Displays und Funkmodule. Die meisten Sketches sind für
+den Arduino Uno geschrieben, die Sketches unter `version18` nutzen überwiegend Grove-Module.
+
+Neben jeder `.ino`-Datei liegt eine `.md`-Datei mit gleichem Namen. Sie beschreibt das Programm und, soweit
+bekannt, die Verkabelung.
 
 ## Arduino Web Editor
 
@@ -8,23 +12,35 @@ Sammlung von Arduino Sketches (überwiegend für Arduino Uno), gesammelt für ve
 
 ## Inhalt
 
-| Sketch | Beschreibung |
+| Sketch | Beschreibung | Code |
+|---|---|---|
+| [Clabber](Clabber/Clabber.md) | Klatschschalter, der Klatscher über einen Geräuschsensor an A1 erkennt. | [.ino](Clabber/Clabber.ino) |
+| [game_of_life](game_of_life/game_of_life/game_of_life.md) | Conways Game of Life auf einer 8x8-LED-Matrix (Adafruit LED Backpack). | [.ino](game_of_life/game_of_life/game_of_life.ino) |
+| [i2c_eeprom](i2c_eeprom/i2c_eeprom.md) | Testet ein I2C-EEPROM: Größe ermitteln, Inhalt auslesen und die ersten 320 Bytes löschen. | [.ino](i2c_eeprom/i2c_eeprom.ino) |
+| [lcd_command](lcd_command/lcd_command.md) | Beschreibt ein I2C-LCD (20x4) über serielle Kommandos per CmdMessenger. | [.ino](lcd_command/lcd_command.ino) |
+| [lcd_rom](lcd_rom/lcd_rom.md) | Grove-RGB-LCD, dessen zwei Zeilen per CmdMessenger gesetzt und in einem I2C-EEPROM gespeichert werden. | [.ino](lcd_rom/lcd_rom.ino) |
+| [rf_receiver](rf_receiver/rf_receiver.md) | Empfängt Nachrichten über ein 433-MHz-Modul (VirtualWire) und zeigt sie auf einem I2C-LCD an. | [.ino](rf_receiver/rf_receiver.ino) |
+| [rf_sender](rf_sender/rf_sender.md) | Sendet Texte vom PC über ein 433-MHz-Modul (VirtualWire), gesteuert per CmdMessenger. | [.ino](rf_sender/rf_sender.ino) |
+| [version18/2buttons-3leds](version18/2buttons-3leds/2buttons-3leds.md) | Zwei Taster schalten zwischen einer roten, grünen und blauen LED weiter. | [.ino](version18/2buttons-3leds/2buttons-3leds.ino) |
+| [version18/empty](version18/empty/empty.md) | Leeres Grundgerüst (`setup`/`loop`) für neue Sketches. | [.ino](version18/empty/empty.ino) |
+| [version18/i2x-4lcd-button](version18/i2x-4lcd-button/i2x-4lcd-button.md) | Zählt Tastendrücke und zeigt Namen und Zählerstand auf einem I2C-LCD (20x4). | [.ino](version18/i2x-4lcd-button/i2x-4lcd-button.ino) |
+| [version18/lcd-4lines-serial-button](version18/lcd-4lines-serial-button/lcd-4lines-serial-button.md) | Zeigt serielle Texte und die Zeit einer RTC (DS1307) auf einem I2C-LCD (20x4), mit Taster für die Beleuchtung. | [.ino](version18/lcd-4lines-serial-button/lcd-4lines-serial-button.ino) |
+| [version18/led-matrix-duo](version18/led-matrix-duo/led-matrix-duo.md) | Text, Füllmuster und Laufschrift auf einer HT1632- und einer 8x8-LED-Matrix. | [.ino](version18/led-matrix-duo/led-matrix-duo.ino) |
+| [version18/rtc-timer-lcd](version18/rtc-timer-lcd/rtc-timer-lcd.md) | Uhr mit RTC (DS1307), 7-Segment-Display (TM1637) und RGB-LCD, getaktet über TimerOne. | [.ino](version18/rtc-timer-lcd/rtc-timer-lcd.ino) |
+| [version18/time-read](version18/time-read/time-read.md) | Liest Datum und Uhrzeit von einer RTC (DS1307) und zeigt sie auf einem I2C-LCD (20x4). | [.ino](version18/time-read/time-read.ino) |
+| [version18/waether-oled](version18/waether-oled/waether-oled.md) | Wetterstation mit DHT11, Thermistor und BMP085, Ausgabe seriell. Die OLED-Ausgabe ist auskommentiert. | [.ino](version18/waether-oled/waether-oled.ino) |
+
+## Verkabelung allgemein
+
+Viele Sketches nutzen I2C. Beim Arduino Uno liegt SDA auf A4 und SCL auf A5, neuere Uno-Boards führen beide
+Leitungen zusätzlich neben AREF heraus. Mehrere I2C-Geräte hängen parallel an denselben zwei Leitungen und
+unterscheiden sich über ihre Adresse.
+
+| Gerät | I2C-Adresse |
 |---|---|
-| [Clabber](Clabber/Clabber.ino) | Clap-Detector: erkennt über einen Mikrofon-/Analogeingang Klatschgeräusche anhand von Hintergrundrauschen und Schwellwert. |
-| [game_of_life](game_of_life/game_of_life/game_of_life.ino) | Conway's Game of Life auf einer 8x8-LED-Matrix (Adafruit LED Backpack). |
-| [i2c_eeprom](i2c_eeprom/i2c_eeprom.ino) | Testet ein I2C-EEPROM (Größe ermitteln, Inhalt auslesen/löschen). |
-| [lcd_command](lcd_command/lcd_command.ino) | Steuerung eines I2C-LCD (20x4) über serielle Kommandos via CmdMessenger (Lesen/Schreiben von Zeilen). |
-| [lcd_rom](lcd_rom/lcd_rom.ino) | RGB-LCD (Grove) mit I2C-EEPROM zur persistenten Speicherung der letzten Nachrichten. |
-| [rf_receiver](rf_receiver/rf_receiver.ino) | Empfängt Nachrichten über ein 433-MHz-RF-Modul (VirtualWire) und zeigt sie auf einem I2C-LCD an. |
-| [rf_sender](rf_sender/rf_sender.ino) | Sendet Nachrichten über ein 433-MHz-RF-Modul (VirtualWire), gesteuert über serielle Kommandos via CmdMessenger. |
-| [version18/2buttons-3leds](version18/2buttons-3leds/2buttons-3leds.ino) | Steuert eine RGB-LED und einen Buzzer über zwei Taster. |
-| [version18/empty](version18/empty/empty.ino) | Leeres Grundgerüst (setup/loop) als Ausgangspunkt für neue Sketches. |
-| [version18/i2x-4lcd-button](version18/i2x-4lcd-button/i2x-4lcd-button.ino) | Zählt Tasterdrücke und zeigt den Zählerstand auf einem I2C-LCD (20x4) an. |
-| [version18/lcd-4lines-serial-button](version18/lcd-4lines-serial-button/lcd-4lines-serial-button.ino) | I2C-LCD (20x4) mit RTC (DS1307), das über seriellen Puffer und Taster befüllt/gescrollt wird. |
-| [version18/led-matrix-duo](version18/led-matrix-duo/led-matrix-duo.ino) | Ansteuerung von HT1632- und 8x8-LED-Matrizen (Adafruit HT1632/GFX/LEDBackpack), inkl. Bitmap-Beispiel. |
-| [version18/rtc-timer-lcd](version18/rtc-timer-lcd/rtc-timer-lcd.ino) | Uhrzeitanzeige mit RTC (DS1307) auf TM1637-7-Segment-Display und RGB-LCD, per TimerOne getaktet. |
-| [version18/time-read](version18/time-read/time-read.ino) | Liest Datum/Uhrzeit von einer RTC (DS1307) und zeigt sie auf einem I2C-LCD (20x4) an. |
-| [version18/waether-oled](version18/waether-oled/waether-oled.ino) | Wetterstation: liest Temperatur/Luftfeuchtigkeit (DHT11) sowie Druck/Temperatur (BMP085) aus. |
+| LCD mit I2C-Adapter (PCF8574) | `0x27` |
+| I2C-EEPROM (24LCxx) | `0x50` |
+| Adafruit LED Backpack 8x8 | `0x70` |
 
 ## Voraussetzungen
 
@@ -32,19 +48,22 @@ Sammlung von Arduino Sketches (überwiegend für Arduino Uno), gesammelt für ve
 
 ### Benötigte Bibliotheken
 
-* [CmdMessenger](https://github.com/thijse/Arduino-CmdMessenger) – serielles Kommandoprotokoll (lcd_command, rf_sender)
-* Grove_4Digital_Display-master – 4-stelliges 7-Segment-Display (Grove)
-* Grove_LCD_RGB_Backlight-master (`rgb_lcd`) – RGB-LCD von Grove (lcd_rom, rtc-timer-lcd)
-* [I2C_eeprom](https://github.com/RobTillaart/I2C_EEPROM) – I2C-EEPROM-Zugriff (i2c_eeprom, lcd_rom)
-* [LiquidCrystal_I2C](https://github.com/johnrickman/LiquidCrystal_I2C) – I2C-LCD-Ansteuerung (lcd_command, rf_receiver, time-read, i2x-4lcd-button, lcd-4lines-serial-button)
-* RTC_DS1307-master (`DS1307`) – Real-Time-Clock (time-read, rtc-timer-lcd, lcd-4lines-serial-button)
-* [TimerOne](https://github.com/PaulStoffregen/TimerOne) – Timer-Interrupts (rtc-timer-lcd, time-read)
-* [TM1637](https://github.com/avishorp/TM1637) – 7-Segment-Display-Ansteuerung (rtc-timer-lcd)
-* [VirtualWire](https://www.airspayce.com/mikem/arduino/VirtualWire/) – 433-MHz-RF-Übertragung (rf_receiver, rf_sender)
-* [Adafruit LED Backpack](https://github.com/adafruit/Adafruit-LED-Backpack-Library) / [Adafruit GFX](https://github.com/adafruit/Adafruit-GFX-Library) – LED-Matrix-Ansteuerung (game_of_life, led-matrix-duo)
-* [Adafruit HT1632](https://github.com/adafruit/HT1632) – HT1632-LED-Matrix (led-matrix-duo)
-* [DHT sensor library](https://github.com/adafruit/DHT-sensor-library) – Temperatur-/Luftfeuchtigkeitssensor DHT11 (waether-oled)
-* [Adafruit BMP085](https://github.com/adafruit/Adafruit-BMP085-Library) / [Adafruit Sensor](https://github.com/adafruit/Adafruit_Sensor) – Luftdrucksensor BMP085 (waether-oled)
+* [CmdMessenger](https://github.com/thijse/Arduino-CmdMessenger): serielles Kommandoprotokoll (lcd_command, lcd_rom, rf_sender)
+* [Grove_LCD_RGB_Backlight](https://github.com/Seeed-Studio/Grove_LCD_RGB_Backlight) (`rgb_lcd.h`): RGB-LCD von Grove (lcd_rom, rtc-timer-lcd)
+* [Grove_4Digital_Display](https://github.com/Seeed-Studio/Grove_4Digital_Display) (`TM1637.h`): 4-stelliges 7-Segment-Display (rtc-timer-lcd)
+* [RTC_DS1307](https://github.com/Seeed-Studio/RTC_DS1307) (`DS1307.h`): Echtzeituhr (time-read, rtc-timer-lcd, lcd-4lines-serial-button)
+* [I2C_EEPROM](https://github.com/RobTillaart/I2C_EEPROM): I2C-EEPROM-Zugriff (i2c_eeprom, lcd_rom)
+* [LiquidCrystal_I2C](https://github.com/johnrickman/LiquidCrystal_I2C): I2C-LCD-Ansteuerung (lcd_command, rf_receiver, time-read, i2x-4lcd-button, lcd-4lines-serial-button)
+* [TimerOne](https://github.com/PaulStoffregen/TimerOne): Timer-Interrupts (rtc-timer-lcd, time-read)
+* [VirtualWire](https://www.airspayce.com/mikem/arduino/VirtualWire/): 433-MHz-Funkübertragung (rf_receiver, rf_sender)
+* [Adafruit LED Backpack](https://github.com/adafruit/Adafruit-LED-Backpack-Library) und [Adafruit GFX](https://github.com/adafruit/Adafruit-GFX-Library): LED-Matrix-Ansteuerung (game_of_life, led-matrix-duo)
+* [Adafruit HT1632](https://github.com/adafruit/HT1632): HT1632-LED-Matrix (led-matrix-duo)
+* [Grove Temperature And Humidity Sensor](https://github.com/Seeed-Studio/Grove_Temperature_And_Humidity_Sensor) (`DHT.h`): DHT11 (waether-oled)
+* [Adafruit BMP085](https://github.com/adafruit/Adafruit-BMP085-Library) und [Adafruit Sensor](https://github.com/adafruit/Adafruit_Sensor): Luftdrucksensor BMP085 (waether-oled)
+
+Die Bibliotheken von Seeed (Grove) und andere Bibliotheken mit gleichem Header-Namen sind nicht
+austauschbar. `TM1637.h` von avishorp und `DHT.h` von Adafruit haben eine andere API als die hier verwendeten
+Seeed-Versionen.
 
 ## Lizenz
 
