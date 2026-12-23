@@ -66,14 +66,29 @@ Die Menünamen in dieser Anleitung entsprechen der deutschen Oberfläche. Umstel
 
 ## Board installieren
 
-Die Sketches sind überwiegend für den Arduino Uno geschrieben. Er gehört zum Paket „Arduino AVR Boards“, eine
-zusätzliche Boardverwalter-URL ist nicht nötig.
+Die Sketches sind überwiegend für den Arduino Uno geschrieben. Er gehört zum Paket „Arduino AVR Boards“ und
+braucht keine zusätzliche Boardverwalter-URL.
 
 1. *Werkzeuge > Board > Board-Verwaltung* öffnen.
 2. Nach `Arduino AVR Boards` suchen und das Paket von Arduino installieren, falls es noch fehlt.
 3. Den Arduino per USB anschließen.
 4. Unter *Werkzeuge > Board > Arduino AVR Boards* den Eintrag *Arduino Uno* wählen.
 5. Unter *Werkzeuge > Port* den Port des Arduino wählen, zum Beispiel `/dev/ttyACM0`.
+
+### Boards von Seeed Studio
+
+Boards von Seeed Studio, zum Beispiel Seeeduino, findet die Board-Verwaltung erst mit einer zusätzlichen URL.
+Seeed verteilt die Pakete auf zwei Listen:
+
+| Liste | Boards | URL |
+|---|---|---|
+| Aktuell | SAMD (z. B. XIAO M0, Wio Terminal), nRF52, i.MX RT | `https://files.seeedstudio.com/arduino/package_seeeduino_boards_index.json` |
+| Legacy | ältere Boards: Seeeduino AVR (z. B. V3, V4, Lotus, Nano), Stalker V3, Wio LTE, Wio Link, RePhone, LinkIt ONE | `https://raw.githubusercontent.com/Seeed-Studio/Seeed_Platform/master/package_legacy_seeeduino_boards_index.json` |
+
+1. *Datei > Einstellungen* öffnen.
+2. Unter *Zusätzliche Boardverwalter-URLs* die passende URL eintragen und mit *OK* bestätigen. Beide
+   Listen lassen sich zusammen nutzen, jede URL steht dann in einer eigenen Zeile.
+3. In der Board-Verwaltung nach `Seeed` suchen und das Paket für das eigene Board installieren.
 
 ## Bibliotheken installieren
 
