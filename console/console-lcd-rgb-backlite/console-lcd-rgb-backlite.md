@@ -15,6 +15,8 @@ eine Eingabe erst beim Zeilenende aus und antwortet dann mit `OK`.
 | `Hallo` | Text anzeigen, die Farbe bleibt |
 | `2 ` (Ziffer und Leerzeichen) | Farbe wechseln und Text löschen |
 | `0` | Licht aus, der Text bleibt stehen |
+| `#` | Blinken einschalten, beim nächsten `#` wieder ausschalten |
+| `#1Alarm` | Blinken umschalten, LCD rot, Text „Alarm“ |
 
 | Ziffer | Farbe |
 |---|---|
@@ -30,6 +32,9 @@ eine Eingabe erst beim Zeilenende aus und antwortet dann mit `OK`.
 | 9 | Weiß |
 
 Nach `0` bleibt das Licht aus, bis eine Eingabe mit `1` bis `9` beginnt.
+
+Das Blinken läuft bei neuen Texten und Farben weiter, bis wieder ein `#` kommt. Das `#` muss ganz am Anfang
+stehen, an anderer Stelle gehört es zum Text.
 
 Jeder neue Text ersetzt den alten. Nach 16 Zeichen geht es in der zweiten Zeile weiter, ab 32 Zeichen schneidet
 der Sketch ab. Beginnt der Text selbst mit einer Ziffer, muss die Farbe davor stehen, zum Beispiel `9 24 Grad`.
