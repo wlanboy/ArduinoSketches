@@ -18,7 +18,7 @@ bekannt, die Verkabelung.
 | [clock/display_scan](clock/display_scan/display_scan.md) | Sucht das 4-stellige 7-Segment-Display (TM1637) an D2 bis D9 und schaltet alle Segmente ein. | [.ino](clock/display_scan/display_scan.ino) |
 | [clock/i2c_scan](clock/i2c_scan/i2c_scan.md) | Listet die Adressen aller Bausteine am I2C-Bus seriell auf und meldet blockierte Leitungen. | [.ino](clock/i2c_scan/i2c_scan.ino) |
 | [clock/time](clock/time/time.md) | Uhr für den Seeeduino Lotus mit RTC (DS1307) und 4-stelligem 7-Segment-Display (TM1637). | [.ino](clock/time/time.ino) |
-| [console/console-lcd-rgb-backlite](console/console-lcd-rgb-backlite/console-lcd-rgb-backlite.md) | Zeigt Texte vom PC auf einem Grove-RGB-LCD (16x2), die erste Ziffer (1-9) wählt die Farbe. | [.ino](console/console-lcd-rgb-backlite/console-lcd-rgb-backlite.ino) |
+| [console/console-lcd-rgb-backlite](console/console-lcd-rgb-backlite/console-lcd-rgb-backlite.md) | Zeigt Texte vom PC auf einem Grove-RGB-LCD (16x2), die erste Ziffer (0-9) wählt die Farbe oder schaltet das Licht aus. | [.ino](console/console-lcd-rgb-backlite/console-lcd-rgb-backlite.ino) |
 | [game_of_life](game_of_life/game_of_life/game_of_life.md) | Conways Game of Life auf einer 8x8-LED-Matrix (Adafruit LED Backpack). | [.ino](game_of_life/game_of_life/game_of_life.ino) |
 | [i2c_eeprom](i2c_eeprom/i2c_eeprom.md) | Testet ein I2C-EEPROM: Größe ermitteln, Inhalt auslesen und die ersten 320 Bytes löschen. | [.ino](i2c_eeprom/i2c_eeprom.ino) |
 | [lcd_command](lcd_command/lcd_command.md) | Beschreibt ein I2C-LCD (20x4) über serielle Kommandos per CmdMessenger. | [.ino](lcd_command/lcd_command.ino) |
@@ -83,6 +83,7 @@ ci/compile.sh --changed master  # nur Änderungen gegenüber master
 
 Neue Sketches findet das Skript selbst. Sketches unter `clock` kompiliert es für den Seeeduino Lotus, alle
 anderen für den Arduino Uno. Eine neue Bibliothek muss mit Version in die Liste `LIBRARIES` im Skript.
+Ablauf und Anpassungen beschreibt [ci/compile.md](ci/compile.md).
 
 ## Lizenz
 

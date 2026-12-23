@@ -101,7 +101,7 @@ changed_sketches() {
   local files file dir
   files="$(git -c core.quotePath=false diff --name-only --no-renames --merge-base "$1" --)" || return 1
   files+=$'\n'"$(git -c core.quotePath=false ls-files --others --exclude-standard)"
-  if grep -qE '^(ci/|\.github/workflows/compile\.yml$)' <<<"$files"; then
+  if grep -qE '^(ci/compile\.sh|\.github/workflows/compile\.yml)$' <<<"$files"; then
     all_sketches
     return
   fi
