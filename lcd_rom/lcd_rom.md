@@ -18,6 +18,11 @@ Die Kommandos kommen über die serielle Schnittstelle (9600 Baud):
 | `4,<zeile>,<länge>;` | Zeile 1 oder 2 aus dem EEPROM lesen und seriell ausgeben | grün |
 | `5,<zeile>,<länge>,<text>;` | Zeile 1 oder 2 setzen und ins EEPROM schreiben | rot |
 
+Bei `3` und `5` gibt `<länge>` an, wie viele Zeichen des Textes der Sketch höchstens übernimmt, mehr als 20
+sind es nie. Bei `2` und `4` wertet er die Länge nicht aus. Eine andere Zeile als 1 oder 2 lehnen `4` und `5`
+mit dem Kommando `1` (Fehler) ab, damit kein fremder Bereich des EEPROM überschrieben wird. `2` und `3`
+ändern dann nichts.
+
 Beispiele aus dem Code:
 
 ```

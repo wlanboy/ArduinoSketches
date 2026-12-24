@@ -176,8 +176,10 @@ void writestrings()
 
   line = cmdMessenger.readInt16Arg();
   charnumber = cmdMessenger.readInt16Arg();
-  char charBuf[charnumber + 1];
-  cmdMessenger.copyStringArg(charBuf, charnumber);
+  // a negative or huge length would break the buffer, so use the same limit as the EEPROM lines
+  char charBuf[blocksize + 1];
+  memset(charBuf, 0, sizeof(charBuf));
+  cmdMessenger.copyStringArg(charBuf, constrain(charnumber, 0, blocksize) + 1);
 
   Serial.print("write ");
   Serial.print(line);
@@ -199,6 +201,14 @@ void writestrings()
   cmdMessenger.sendCmdEnd();
 
   updatelcd = true;
+}
+
+// only lines 1 and 2 have an EEPROM area
+bool validLine(int line)
+{
+  if (line == 1 || line == 2) return true;
+  cmdMessenger.sendCmd(kError, "Line must be 1 or 2");
+  return false;
 }
 
 // EEPROM address of line 1 or 2
@@ -229,6 +239,7 @@ void readroms()
   charnumber = cmdMessenger.readInt16Arg();
   char charBuf[blocksize + 1];
 
+  if (!validLine(line)) return;
   ee.readBlock(romAddress(line), (uint8_t *) charBuf, blocksize);
   charBuf[blocksize] = '\0';
 
@@ -250,10 +261,12 @@ void writeroms()
 
   line = cmdMessenger.readInt16Arg();
   charnumber = cmdMessenger.readInt16Arg();
+  // any other line number would overwrite foreign EEPROM data
+  if (!validLine(line)) return;
   // always blocksize bytes are written to the EEPROM, so the buffer must be at least that large
   char charBuf[blocksize + 1];
   memset(charBuf, 0, sizeof(charBuf));
-  cmdMessenger.copyStringArg(charBuf, min(charnumber, blocksize + 1));
+  cmdMessenger.copyStringArg(charBuf, constrain(charnumber, 0, blocksize) + 1);
 
   Serial.print("write ");
   Serial.print(line);
