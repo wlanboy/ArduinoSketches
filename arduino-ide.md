@@ -110,7 +110,7 @@ die Sketches zu installieren, die man benutzen will.
 
 | Name im Bibliotheksverwalter | Autor | Header | Sketches |
 |---|---|---|---|
-| Bridge | Arduino | `Bridge.h`, `BridgeServer.h`, `BridgeClient.h`, `Process.h` | light-alarm-web |
+| Bridge | Arduino | `Bridge.h`, `BridgeServer.h`, `BridgeClient.h`, `Process.h` | light-alarm-web, light-alarm-mailbox |
 | CmdMessenger | Thijs Elenbaas | `CmdMessenger.h` | lcd_command, lcd_rom, rf_sender |
 | LiquidCrystal I2C | Frank de Brabander | `LiquidCrystal_I2C.h` | lcd_command, rf_receiver, i2x-4lcd-button, lcd-4lines-serial-button, time-read, rnd-lcd-otp-checker, lcd-tamagotchi |
 | I2C_EEPROM | Rob Tillaart | `I2C_eeprom.h` | i2c_eeprom, lcd_rom |
