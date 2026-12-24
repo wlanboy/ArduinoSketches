@@ -72,7 +72,8 @@ braucht keine zusätzliche Boardverwalter-URL.
 1. *Werkzeuge > Board > Board-Verwaltung* öffnen.
 2. Nach `Arduino AVR Boards` suchen und das Paket von Arduino installieren, falls es noch fehlt.
 3. Den Arduino per USB anschließen.
-4. Unter *Werkzeuge > Board > Arduino AVR Boards* den Eintrag *Arduino Uno* wählen.
+4. Unter *Werkzeuge > Board > Arduino AVR Boards* den Eintrag *Arduino Uno* wählen, für die Sketches unter
+   `yun` den Eintrag *Arduino Yún*.
 5. Unter *Werkzeuge > Port* den Port des Arduino wählen, zum Beispiel `/dev/ttyACM0`.
 
 ### Boards anderer Hersteller
@@ -109,6 +110,7 @@ die Sketches zu installieren, die man benutzen will.
 
 | Name im Bibliotheksverwalter | Autor | Header | Sketches |
 |---|---|---|---|
+| Bridge | Arduino | `Bridge.h`, `BridgeServer.h`, `BridgeClient.h`, `Process.h` | light-alarm-web |
 | CmdMessenger | Thijs Elenbaas | `CmdMessenger.h` | lcd_command, lcd_rom, rf_sender |
 | LiquidCrystal I2C | Frank de Brabander | `LiquidCrystal_I2C.h` | lcd_command, rf_receiver, i2x-4lcd-button, lcd-4lines-serial-button, time-read, rnd-lcd-otp-checker, lcd-tamagotchi |
 | I2C_EEPROM | Rob Tillaart | `I2C_eeprom.h` | i2c_eeprom, lcd_rom |
@@ -123,7 +125,7 @@ die Sketches zu installieren, die man benutzen will.
 | Adafruit BMP085 Library | Adafruit | `Adafruit_BMP085.h` | waether-oled |
 | Adafruit Unified Sensor | Adafruit | `Adafruit_Sensor.h` | waether-oled |
 
-`Wire.h` gehört zum Board-Paket. Clabber, 2buttons-3leds und empty brauchen keine zusätzlichen Bibliotheken.
+`Wire.h` gehört zum Board-Paket. Clabber, 2buttons-3leds, empty und light-alarm brauchen keine zusätzlichen Bibliotheken.
 
 ### Abhängigkeiten und weitere Bibliotheken
 
