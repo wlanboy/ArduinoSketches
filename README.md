@@ -29,6 +29,7 @@ bekannt, die Verkabelung.
 | [random/rnd-lcd-otp-checker](random/rnd-lcd-otp-checker/rnd-lcd-otp-checker.md) | Erzeugt aus dem Rauschen offener Analogeingänge alle 60 Sekunden oder per Taster ein Einmalpasswort, zeigt es auf einem I2C-LCD (20x4) und prüft Eingaben über die serielle Konsole. | [.ino](random/rnd-lcd-otp-checker/rnd-lcd-otp-checker.ino) |
 | [rf_receiver](rf_receiver/rf_receiver.md) | Empfängt Nachrichten über ein 433-MHz-Modul (VirtualWire) und zeigt sie auf einem I2C-LCD an. | [.ino](rf_receiver/rf_receiver.ino) |
 | [rf_sender](rf_sender/rf_sender.md) | Sendet Texte vom PC über ein 433-MHz-Modul (VirtualWire), gesteuert per CmdMessenger. | [.ino](rf_sender/rf_sender.ino) |
+| [umwelt](umwelt/umwelt.md) | Gibt alle 10 Sekunden Temperatur (Grove-Thermistor), Luftdruck (BMP180) und Luftfeuchtigkeit (DHT11) seriell aus. | [.ino](umwelt/umwelt.ino) |
 | [version18/2buttons-3leds](version18/2buttons-3leds/2buttons-3leds.md) | Zwei Taster schalten zwischen einer roten, grünen und blauen LED weiter. | [.ino](version18/2buttons-3leds/2buttons-3leds.ino) |
 | [version18/empty](version18/empty/empty.md) | Leeres Grundgerüst (`setup`/`loop`) für neue Sketches. | [.ino](version18/empty/empty.ino) |
 | [version18/i2x-4lcd-button](version18/i2x-4lcd-button/i2x-4lcd-button.md) | Zählt Tastendrücke und zeigt Namen und Zählerstand auf einem I2C-LCD (20x4). | [.ino](version18/i2x-4lcd-button/i2x-4lcd-button.ino) |
@@ -50,6 +51,7 @@ unterscheiden sich über ihre Adresse.
 | LCD mit I2C-Adapter (PCF8574) | `0x27` |
 | I2C-EEPROM (24LCxx) | `0x50` |
 | Adafruit LED Backpack 8x8 | `0x70` |
+| Luftdrucksensor BMP085/BMP180 | `0x77` |
 
 ## Voraussetzungen
 
@@ -67,8 +69,8 @@ unterscheiden sich über ihre Adresse.
 * [VirtualWire](https://www.airspayce.com/mikem/arduino/VirtualWire/): 433-MHz-Funkübertragung (rf_receiver, rf_sender)
 * [Adafruit LED Backpack](https://github.com/adafruit/Adafruit-LED-Backpack-Library) und [Adafruit GFX](https://github.com/adafruit/Adafruit-GFX-Library): LED-Matrix-Ansteuerung (game_of_life, led-matrix-duo, matrix-dice)
 * [Adafruit HT1632](https://github.com/adafruit/HT1632): HT1632-LED-Matrix (led-matrix-duo)
-* [Grove Temperature And Humidity Sensor](https://github.com/Seeed-Studio/Grove_Temperature_And_Humidity_Sensor) (`DHT.h`): DHT11 (waether-oled)
-* [Adafruit BMP085](https://github.com/adafruit/Adafruit-BMP085-Library) und [Adafruit Sensor](https://github.com/adafruit/Adafruit_Sensor): Luftdrucksensor BMP085 (waether-oled)
+* [Grove Temperature And Humidity Sensor](https://github.com/Seeed-Studio/Grove_Temperature_And_Humidity_Sensor) (`DHT.h`): DHT11 (waether-oled, umwelt)
+* [Adafruit BMP085](https://github.com/adafruit/Adafruit-BMP085-Library) und [Adafruit Sensor](https://github.com/adafruit/Adafruit_Sensor): Luftdrucksensor BMP085 und BMP180 (waether-oled, umwelt)
 
 Die Bibliotheken von Seeed (Grove) und andere Bibliotheken mit gleichem Header-Namen sind nicht
 austauschbar. `TM1637.h` von avishorp und `DHT.h` von Adafruit haben eine andere API als die hier verwendeten
