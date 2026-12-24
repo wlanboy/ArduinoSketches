@@ -75,6 +75,7 @@ compile() {
   sketch="${sketch%/}"
   case "$sketch" in
     clock/*) fqbn="Seeeduino:avr:Lotus" ;;
+    yun/*) fqbn="arduino:avr:yun" ;;
   esac
   # Eigener Build- und Cache-Ordner je Sketch, damit parallele Läufe sich nicht stören.
   dir="$CI_DIR/build/${sketch//\//_}"

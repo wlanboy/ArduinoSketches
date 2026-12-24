@@ -28,7 +28,7 @@ Aufrufe verwenden die vorhandene Installation. Nach jeder Änderung an `compile.
 ein.
 
 Danach kompiliert es die Sketches parallel, einen pro CPU-Kern. Sketches unter `clock` kompiliert es für den
-Seeeduino Lotus, alle anderen für den Arduino Uno.
+Seeeduino Lotus, Sketches unter `yun` für den Arduino Yún und alle anderen für den Arduino Uno.
 
 Alle Dateien liegen in `~/.cache/arduino-sketches-ci`. Die Umgebungsvariable `CI_DIR` legt einen anderen Ordner
 fest. Der Ordner darf jederzeit gelöscht werden, der nächste Aufruf legt ihn neu an. Das vollständige Protokoll
