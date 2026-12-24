@@ -11,7 +11,7 @@ kommen über die serielle Schnittstelle (9600 Baud). Felder trennt ein Komma, ei
 | Kommando | Bedeutung |
 |---|---|
 | `2,<zeile>,<länge>;` | Zeile 1 bis 4 lesen. Der Sketch gibt den Text als Klartext aus und antwortet mit Kommando `4` und der Zeilennummer. |
-| `3,<zeile>,<länge>,<text>;` | Text in Zeile 1 bis 4 schreiben. `<länge>` ist die Puffergröße für den Text. |
+| `3,<zeile>,<länge>,<text>;` | Text in Zeile 1 bis 4 schreiben. `<länge>` ist die Puffergröße für den Text samt Endezeichen, also höchstens eine Stelle mehr als die Textlänge. Der Sketch begrenzt sie auf 1 bis 21. |
 
 Beispiele aus dem Code:
 

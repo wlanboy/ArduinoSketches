@@ -152,6 +152,8 @@ void writestrings()
 {
   line = cmdMessenger.readInt16Arg();
   charnumber = cmdMessenger.readInt16Arg();
+  // buffer size comes from the PC: keep it between 1 and 21 (20 LCD chars plus terminator)
+  charnumber = constrain(charnumber, 1, 21);
   char charBuf[charnumber + 1];
   cmdMessenger.copyStringArg(charBuf, charnumber);
 
