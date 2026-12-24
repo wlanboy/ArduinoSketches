@@ -6,6 +6,7 @@ lassen sich Uhrzeit und Datum von einer RTC (DS1307) anzeigen, das LCD löschen 
 ## Funktionsweise
 
 Der Sketch sammelt serielle Zeichen (9600 Baud), bis ein Zeilenende kommt oder 20 Zeichen erreicht sind.
+Leere Zeilen ignoriert er, das Zeilenende im seriellen Monitor darf also auch *Sowohl NL als auch CR* sein.
 Danach wertet er das erste Zeichen aus:
 
 | Erstes Zeichen | Aktion |

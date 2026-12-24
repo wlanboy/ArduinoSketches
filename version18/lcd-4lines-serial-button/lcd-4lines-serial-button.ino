@@ -38,15 +38,16 @@ void loop() {
   {
     checkLCD();
     bufferReady = false;
-  } else while (Serial.available())
+  } else while (Serial.available() && !bufferReady)
     {
       char c = Serial.read();
-      stringbuffer[bufferCounter++] = c;
-      if ((c == '\n') || (c == '\r') || (bufferCounter == sizeof(stringbuffer) - 1))
+      bool lineEnd = (c == '\n') || (c == '\r');
+      if (lineEnd && bufferCounter == 0) continue; // empty line or second char of CR+LF
+      if (!lineEnd) stringbuffer[bufferCounter++] = c;
+      if (lineEnd || (bufferCounter == sizeof(stringbuffer) - 1))
       {
         Serial.println("String found");
-        //stringbuffer[bufferCounter] = '\0';
-        for (int i = bufferCounter - 1; i < sizeof(stringbuffer); i++) {
+        for (int i = bufferCounter; i < sizeof(stringbuffer) - 1; i++) {
           stringbuffer[i] = ' ';
         }
         stringbuffer[sizeof(stringbuffer) - 1] = '\0';
