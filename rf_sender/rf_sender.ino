@@ -82,8 +82,10 @@ void timeout()
 void writestrings()
 {
   int charnumber = cmdMessenger.readInt16Arg();
+  // VirtualWire sends at most VW_MAX_PAYLOAD bytes; a negative or huge length would break the buffer
+  charnumber = constrain(charnumber, 1, VW_MAX_PAYLOAD);
   char charBuf[charnumber + 1];
-  cmdMessenger.copyStringArg(charBuf, charnumber);
+  cmdMessenger.copyStringArg(charBuf, sizeof(charBuf));
 
   Serial.print("write ");
   Serial.print("\t");

@@ -10,7 +10,7 @@ Der Sketch nimmt Kommandos über CmdMessenger entgegen (9600 Baud) und sendet de
 
 | Kommando | Bedeutung |
 |---|---|
-| `2,<länge>,<text>;` | Text senden. `<länge>` ist die Puffergröße für den Text. |
+| `2,<länge>,<text>;` | Text senden. `<länge>` ist die Höchstzahl der Zeichen (1 bis 77). |
 
 Beispiele aus dem Code:
 
@@ -19,8 +19,8 @@ Beispiele aus dem Code:
 2,17,Simple RF Link;
 ```
 
-Ist `<länge>` kleiner als der Text, sendet der Sketch nur den Anfang. Im ersten Beispiel kommt deshalb nur ein
-Teil von „Hello 433Mhz“ an.
+Ist `<länge>` kleiner als der Text, sendet der Sketch nur den Anfang. Im ersten Beispiel kommt deshalb nur
+„Hello“ an. Mehr als 77 Zeichen passen nicht in eine VirtualWire-Nachricht.
 
 Die Funktion `timeout()` läuft alle fünf Sekunden, ihr Inhalt ist auskommentiert.
 
