@@ -14,8 +14,8 @@ Code fest eingetragen ist. Danach berechnet er etwa alle 250 ms eine neue Genera
 Der Rand gilt als tot, das Spielfeld läuft also nicht über die Kanten herum. Stirbt die gesamte Population,
 erzeugt der Sketch ein neues Zufallsfeld und wartet vier Sekunden.
 
-Die Anzeige schaltet jede lebende Zelle einzeln kurz ein und wieder aus. Die Zellen blitzen deshalb
-nacheinander auf, statt gleichzeitig zu leuchten.
+Die Anzeige zeigt alle lebenden Zellen einer Generation gleichzeitig. Nach einem Neustart steht das neue
+Zufallsfeld während der vier Sekunden Pause schon auf der Matrix.
 
 ## Zufall
 

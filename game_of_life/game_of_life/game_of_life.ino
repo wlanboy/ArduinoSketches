@@ -40,12 +40,8 @@ void setup() {
 
 //Event loop
 void loop() {
-  long time = millis();
-
-  do {
-    writeMatrix();
-  }
-  while (millis() < time + 250);
+  writeMatrix();
+  delay(250);
   calculateNewLifeBoard();
 }
 
@@ -54,14 +50,17 @@ void clearMatrix() {
   matrix.writeDisplay();
 }
 
+// draws all living cells at once, the backpack keeps showing them until the next writeDisplay()
 void writeMatrix() {
+  matrix.clear();
   for (byte row = 0; row < NUMROWS; row++) {
     for (byte col = 0; col < NUMCOLS; col++) {
       if (lifeBoard[row][col]) {
-        pulseLed(row, col);
+        matrix.drawPixel(col, row, LED_ON);
       }
     }
   }
+  matrix.writeDisplay();
 }
 
 void setUpInitialBoard() {
@@ -141,21 +140,7 @@ void calculateNewLifeBoard() {
       }
     } else {
     setUpInitialBoard();
+    writeMatrix();
     delay(4000);
   }
-}
-
-void pulseLed(byte row, byte col) {
-  setLedOn(row, col);
-  delayMicroseconds(100000);
-  setLedOff(row, col);
-}
-
-void setLedOn(byte row, byte col) {
-  matrix.drawPixel(row, col, LED_ON);
-  matrix.writeDisplay();
-}
-void setLedOff(byte row, byte col) {
-  matrix.drawPixel(row, col, LED_OFF);
-  matrix.writeDisplay();
 }
