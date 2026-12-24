@@ -37,7 +37,7 @@ void checkCounter() {
   {
     lcd.setCursor(0, 0);
   }
-  if (counter == 2)
+  else if (counter == 2)
   {
     lcd.setCursor(0, 0);
     lcd.print("JAKOB");
