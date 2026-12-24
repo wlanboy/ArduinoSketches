@@ -4,7 +4,8 @@ Sammlung von Arduino-Sketches für verschiedene Sensoren, Displays und Funkmodul
 den Arduino Uno geschrieben, die Sketches unter `version18` nutzen überwiegend Grove-Module.
 
 Neben jeder `.ino`-Datei liegt eine `.md`-Datei mit gleichem Namen. Sie beschreibt das Programm und, soweit
-bekannt, die Verkabelung.
+bekannt, die Verkabelung. Die Datei `<Sketch>-Erklaerung.md` daneben erklärt Schritt für Schritt, wie der Code
+funktioniert, auch für Leser ohne Programmiererfahrung.
 
 ## Arduino Web Editor
 
@@ -12,33 +13,33 @@ bekannt, die Verkabelung.
 
 ## Inhalt
 
-| Sketch | Beschreibung | Code |
-|---|---|---|
-| [Clabber](Clabber/Clabber.md) | Klatschschalter, der Klatscher über einen Geräuschsensor an A1 erkennt. | [.ino](Clabber/Clabber.ino) |
-| [clock/display_scan](clock/display_scan/display_scan.md) | Sucht das 4-stellige 7-Segment-Display (TM1637) an D2 bis D9 und schaltet alle Segmente ein. | [.ino](clock/display_scan/display_scan.ino) |
-| [clock/i2c_scan](clock/i2c_scan/i2c_scan.md) | Listet die Adressen aller Bausteine am I2C-Bus seriell auf und meldet blockierte Leitungen. | [.ino](clock/i2c_scan/i2c_scan.ino) |
-| [clock/time](clock/time/time.md) | Uhr für den Seeeduino Lotus mit RTC (DS1307) und 4-stelligem 7-Segment-Display (TM1637). | [.ino](clock/time/time.ino) |
-| [console/console-lcd-rgb-backlite](console/console-lcd-rgb-backlite/console-lcd-rgb-backlite.md) | Zeigt Texte vom PC auf einem Grove-RGB-LCD (16x2), die erste Ziffer (0-9) wählt die Farbe oder schaltet das Licht aus, `#` schaltet das Blinken um. | [.ino](console/console-lcd-rgb-backlite/console-lcd-rgb-backlite.ino) |
-| [game_of_life](game_of_life/game_of_life/game_of_life.md) | Conways Game of Life auf einer 8x8-LED-Matrix (Adafruit LED Backpack). | [.ino](game_of_life/game_of_life/game_of_life.ino) |
-| [games/lcd-tamagotchi](games/lcd-tamagotchi/lcd-tamagotchi.md) | Haustier auf einem I2C-LCD (20x4), das über einen Taster gefüttert, bespielt und schlafen gelegt wird, mit LED, Buzzer und Spielstand im EEPROM. | [.ino](games/lcd-tamagotchi/lcd-tamagotchi.ino) |
-| [games/matrix-dice](games/matrix-dice/matrix-dice.md) | Würfel, Münzwurf und Lotto auf einer 8x8-LED-Matrix mit Rollanimation, bedient über einen Taster, Verlauf und Statistik auf einem Grove-LCD mit RGB-Backlight. | [.ino](games/matrix-dice/matrix-dice.ino) |
-| [games/reaction-duel](games/reaction-duel/reaction-duel.md) | Reaktionstest allein oder zu zweit mit Ampel-LEDs, Fehlstart-Erkennung und Bestzeit im EEPROM, Anzeige auf 7-Segment-Display (TM1637) und Grove-RGB-LCD. | [.ino](games/reaction-duel/reaction-duel.ino) |
-| [i2c_eeprom](i2c_eeprom/i2c_eeprom.md) | Testet ein I2C-EEPROM: Größe ermitteln, Inhalt auslesen und die ersten 320 Bytes löschen. | [.ino](i2c_eeprom/i2c_eeprom.ino) |
-| [lcd_command](lcd_command/lcd_command.md) | Beschreibt ein I2C-LCD (20x4) über serielle Kommandos per CmdMessenger. | [.ino](lcd_command/lcd_command.ino) |
-| [lcd_rom](lcd_rom/lcd_rom.md) | Grove-RGB-LCD, dessen zwei Zeilen per CmdMessenger gesetzt und in einem I2C-EEPROM gespeichert werden. | [.ino](lcd_rom/lcd_rom.ino) |
-| [radio/lcd-radio](radio/lcd-radio/lcd-radio.md) | FM-Radio (RDA5807) mit Taster, Drehregler und Steuerung über die serielle Konsole, Anzeige auf einem Grove-RGB-LCD. | [.ino](radio/lcd-radio/lcd-radio.ino) |
-| [random/rnd-lcd-otp-checker](random/rnd-lcd-otp-checker/rnd-lcd-otp-checker.md) | Erzeugt aus dem Rauschen offener Analogeingänge alle 60 Sekunden oder per Taster ein Einmalpasswort, zeigt es auf einem I2C-LCD (20x4) und prüft Eingaben über die serielle Konsole. | [.ino](random/rnd-lcd-otp-checker/rnd-lcd-otp-checker.ino) |
-| [rf_receiver](rf_receiver/rf_receiver.md) | Empfängt Nachrichten über ein 433-MHz-Modul (VirtualWire) und zeigt sie auf einem I2C-LCD an. | [.ino](rf_receiver/rf_receiver.ino) |
-| [rf_sender](rf_sender/rf_sender.md) | Sendet Texte vom PC über ein 433-MHz-Modul (VirtualWire), gesteuert per CmdMessenger. | [.ino](rf_sender/rf_sender.ino) |
-| [umwelt](umwelt/umwelt.md) | Gibt alle 10 Sekunden Temperatur (Grove-Thermistor), Luftdruck (BMP180) und Luftfeuchtigkeit (DHT11) seriell aus. | [.ino](umwelt/umwelt.ino) |
-| [version18/2buttons-3leds](version18/2buttons-3leds/2buttons-3leds.md) | Zwei Taster schalten zwischen einer roten, grünen und blauen LED weiter. | [.ino](version18/2buttons-3leds/2buttons-3leds.ino) |
-| [version18/empty](version18/empty/empty.md) | Leeres Grundgerüst (`setup`/`loop`) für neue Sketches. | [.ino](version18/empty/empty.ino) |
-| [version18/i2x-4lcd-button](version18/i2x-4lcd-button/i2x-4lcd-button.md) | Zählt Tastendrücke und zeigt Namen und Zählerstand auf einem I2C-LCD (20x4). | [.ino](version18/i2x-4lcd-button/i2x-4lcd-button.ino) |
-| [version18/lcd-4lines-serial-button](version18/lcd-4lines-serial-button/lcd-4lines-serial-button.md) | Zeigt serielle Texte und die Zeit einer RTC (DS1307) auf einem I2C-LCD (20x4), mit Taster für die Beleuchtung. | [.ino](version18/lcd-4lines-serial-button/lcd-4lines-serial-button.ino) |
-| [version18/led-matrix-duo](version18/led-matrix-duo/led-matrix-duo.md) | Text, Füllmuster und Laufschrift auf einer HT1632- und einer 8x8-LED-Matrix. | [.ino](version18/led-matrix-duo/led-matrix-duo.ino) |
-| [version18/rtc-timer-lcd](version18/rtc-timer-lcd/rtc-timer-lcd.md) | Uhr mit RTC (DS1307), 7-Segment-Display (TM1637) und RGB-LCD, getaktet über TimerOne. | [.ino](version18/rtc-timer-lcd/rtc-timer-lcd.ino) |
-| [version18/time-read](version18/time-read/time-read.md) | Liest Datum und Uhrzeit von einer RTC (DS1307) und zeigt sie auf einem I2C-LCD (20x4). | [.ino](version18/time-read/time-read.ino) |
-| [version18/waether-oled](version18/waether-oled/waether-oled.md) | Wetterstation mit DHT11, Thermistor und BMP085, Ausgabe seriell. Die OLED-Ausgabe ist auskommentiert. | [.ino](version18/waether-oled/waether-oled.ino) |
+| Sketch | Beschreibung | Code | Erklärung |
+|---|---|---|---|
+| [Clabber](Clabber/Clabber.md) | Klatschschalter, der Klatscher über einen Geräuschsensor an A1 erkennt. | [.ino](Clabber/Clabber.ino) | [Code erklärt](Clabber/Clabber-Erklaerung.md) |
+| [clock/display_scan](clock/display_scan/display_scan.md) | Sucht das 4-stellige 7-Segment-Display (TM1637) an D2 bis D9 und schaltet alle Segmente ein. | [.ino](clock/display_scan/display_scan.ino) | [Code erklärt](clock/display_scan/display_scan-Erklaerung.md) |
+| [clock/i2c_scan](clock/i2c_scan/i2c_scan.md) | Listet die Adressen aller Bausteine am I2C-Bus seriell auf und meldet blockierte Leitungen. | [.ino](clock/i2c_scan/i2c_scan.ino) | [Code erklärt](clock/i2c_scan/i2c_scan-Erklaerung.md) |
+| [clock/time](clock/time/time.md) | Uhr für den Seeeduino Lotus mit RTC (DS1307) und 4-stelligem 7-Segment-Display (TM1637). | [.ino](clock/time/time.ino) | [Code erklärt](clock/time/time-Erklaerung.md) |
+| [console/console-lcd-rgb-backlite](console/console-lcd-rgb-backlite/console-lcd-rgb-backlite.md) | Zeigt Texte vom PC auf einem Grove-RGB-LCD (16x2), die erste Ziffer (0-9) wählt die Farbe oder schaltet das Licht aus, `#` schaltet das Blinken um. | [.ino](console/console-lcd-rgb-backlite/console-lcd-rgb-backlite.ino) | [Code erklärt](console/console-lcd-rgb-backlite/console-lcd-rgb-backlite-Erklaerung.md) |
+| [game_of_life](game_of_life/game_of_life/game_of_life.md) | Conways Game of Life auf einer 8x8-LED-Matrix (Adafruit LED Backpack). | [.ino](game_of_life/game_of_life/game_of_life.ino) | [Code erklärt](game_of_life/game_of_life/game_of_life-Erklaerung.md) |
+| [games/lcd-tamagotchi](games/lcd-tamagotchi/lcd-tamagotchi.md) | Haustier auf einem I2C-LCD (20x4), das über einen Taster gefüttert, bespielt und schlafen gelegt wird, mit LED, Buzzer und Spielstand im EEPROM. | [.ino](games/lcd-tamagotchi/lcd-tamagotchi.ino) | [Code erklärt](games/lcd-tamagotchi/lcd-tamagotchi-Erklaerung.md) |
+| [games/matrix-dice](games/matrix-dice/matrix-dice.md) | Würfel, Münzwurf und Lotto auf einer 8x8-LED-Matrix mit Rollanimation, bedient über einen Taster, Verlauf und Statistik auf einem Grove-LCD mit RGB-Backlight. | [.ino](games/matrix-dice/matrix-dice.ino) | [Code erklärt](games/matrix-dice/matrix-dice-Erklaerung.md) |
+| [games/reaction-duel](games/reaction-duel/reaction-duel.md) | Reaktionstest allein oder zu zweit mit Ampel-LEDs, Fehlstart-Erkennung und Bestzeit im EEPROM, Anzeige auf 7-Segment-Display (TM1637) und Grove-RGB-LCD. | [.ino](games/reaction-duel/reaction-duel.ino) | [Code erklärt](games/reaction-duel/reaction-duel-Erklaerung.md) |
+| [i2c_eeprom](i2c_eeprom/i2c_eeprom.md) | Testet ein I2C-EEPROM: Größe ermitteln, Inhalt auslesen und die ersten 320 Bytes löschen. | [.ino](i2c_eeprom/i2c_eeprom.ino) | [Code erklärt](i2c_eeprom/i2c_eeprom-Erklaerung.md) |
+| [lcd_command](lcd_command/lcd_command.md) | Beschreibt ein I2C-LCD (20x4) über serielle Kommandos per CmdMessenger. | [.ino](lcd_command/lcd_command.ino) | [Code erklärt](lcd_command/lcd_command-Erklaerung.md) |
+| [lcd_rom](lcd_rom/lcd_rom.md) | Grove-RGB-LCD, dessen zwei Zeilen per CmdMessenger gesetzt und in einem I2C-EEPROM gespeichert werden. | [.ino](lcd_rom/lcd_rom.ino) | [Code erklärt](lcd_rom/lcd_rom-Erklaerung.md) |
+| [radio/lcd-radio](radio/lcd-radio/lcd-radio.md) | FM-Radio (RDA5807) mit Taster, Drehregler und Steuerung über die serielle Konsole, Anzeige auf einem Grove-RGB-LCD. | [.ino](radio/lcd-radio/lcd-radio.ino) | [Code erklärt](radio/lcd-radio/lcd-radio-Erklaerung.md) |
+| [random/rnd-lcd-otp-checker](random/rnd-lcd-otp-checker/rnd-lcd-otp-checker.md) | Erzeugt aus dem Rauschen offener Analogeingänge alle 60 Sekunden oder per Taster ein Einmalpasswort, zeigt es auf einem I2C-LCD (20x4) und prüft Eingaben über die serielle Konsole. | [.ino](random/rnd-lcd-otp-checker/rnd-lcd-otp-checker.ino) | [Code erklärt](random/rnd-lcd-otp-checker/rnd-lcd-otp-checker-Erklaerung.md) |
+| [rf_receiver](rf_receiver/rf_receiver.md) | Empfängt Nachrichten über ein 433-MHz-Modul (VirtualWire) und zeigt sie auf einem I2C-LCD an. | [.ino](rf_receiver/rf_receiver.ino) | [Code erklärt](rf_receiver/rf_receiver-Erklaerung.md) |
+| [rf_sender](rf_sender/rf_sender.md) | Sendet Texte vom PC über ein 433-MHz-Modul (VirtualWire), gesteuert per CmdMessenger. | [.ino](rf_sender/rf_sender.ino) | [Code erklärt](rf_sender/rf_sender-Erklaerung.md) |
+| [umwelt](umwelt/umwelt.md) | Gibt alle 10 Sekunden Temperatur (Grove-Thermistor), Luftdruck (BMP180) und Luftfeuchtigkeit (DHT11) seriell aus. | [.ino](umwelt/umwelt.ino) | [Code erklärt](umwelt/umwelt-Erklaerung.md) |
+| [version18/2buttons-3leds](version18/2buttons-3leds/2buttons-3leds.md) | Zwei Taster schalten zwischen einer roten, grünen und blauen LED weiter. | [.ino](version18/2buttons-3leds/2buttons-3leds.ino) | [Code erklärt](version18/2buttons-3leds/2buttons-3leds-Erklaerung.md) |
+| [version18/empty](version18/empty/empty.md) | Leeres Grundgerüst (`setup`/`loop`) für neue Sketches. | [.ino](version18/empty/empty.ino) | [Code erklärt](version18/empty/empty-Erklaerung.md) |
+| [version18/i2x-4lcd-button](version18/i2x-4lcd-button/i2x-4lcd-button.md) | Zählt Tastendrücke und zeigt Namen und Zählerstand auf einem I2C-LCD (20x4). | [.ino](version18/i2x-4lcd-button/i2x-4lcd-button.ino) | [Code erklärt](version18/i2x-4lcd-button/i2x-4lcd-button-Erklaerung.md) |
+| [version18/lcd-4lines-serial-button](version18/lcd-4lines-serial-button/lcd-4lines-serial-button.md) | Zeigt serielle Texte und die Zeit einer RTC (DS1307) auf einem I2C-LCD (20x4), mit Taster für die Beleuchtung. | [.ino](version18/lcd-4lines-serial-button/lcd-4lines-serial-button.ino) | [Code erklärt](version18/lcd-4lines-serial-button/lcd-4lines-serial-button-Erklaerung.md) |
+| [version18/led-matrix-duo](version18/led-matrix-duo/led-matrix-duo.md) | Text, Füllmuster und Laufschrift auf einer HT1632- und einer 8x8-LED-Matrix. | [.ino](version18/led-matrix-duo/led-matrix-duo.ino) | [Code erklärt](version18/led-matrix-duo/led-matrix-duo-Erklaerung.md) |
+| [version18/rtc-timer-lcd](version18/rtc-timer-lcd/rtc-timer-lcd.md) | Uhr mit RTC (DS1307), 7-Segment-Display (TM1637) und RGB-LCD, getaktet über TimerOne. | [.ino](version18/rtc-timer-lcd/rtc-timer-lcd.ino) | [Code erklärt](version18/rtc-timer-lcd/rtc-timer-lcd-Erklaerung.md) |
+| [version18/time-read](version18/time-read/time-read.md) | Liest Datum und Uhrzeit von einer RTC (DS1307) und zeigt sie auf einem I2C-LCD (20x4). | [.ino](version18/time-read/time-read.ino) | [Code erklärt](version18/time-read/time-read-Erklaerung.md) |
+| [version18/waether-oled](version18/waether-oled/waether-oled.md) | Wetterstation mit DHT11, Thermistor und BMP085, Ausgabe seriell. Die OLED-Ausgabe ist auskommentiert. | [.ino](version18/waether-oled/waether-oled.ino) | [Code erklärt](version18/waether-oled/waether-oled-Erklaerung.md) |
 
 ## Verkabelung allgemein
 
