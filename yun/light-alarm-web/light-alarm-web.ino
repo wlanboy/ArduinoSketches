@@ -8,6 +8,7 @@
 const char HOTSPOT_SSID[] = "Lichtalarm";
 const char HOTSPOT_PASSWORD[] = "Lichtalarm";
 const char HOTSPOT_IP[] = "192.168.240.1";
+// URL: http://192.168.240.1/arduino/alarm
 
 static_assert(sizeof(HOTSPOT_SSID) - 1 >= 1 && sizeof(HOTSPOT_SSID) - 1 <= 32, "SSID: 1 bis 32 Zeichen");
 static_assert(sizeof(HOTSPOT_PASSWORD) - 1 >= 8 && sizeof(HOTSPOT_PASSWORD) - 1 <= 63, "Passwort: 8 bis 63 Zeichen");

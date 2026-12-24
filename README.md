@@ -41,7 +41,7 @@ funktioniert, auch für Leser ohne Programmiererfahrung.
 | [version18/time-read](version18/time-read/time-read.md) | Liest Datum und Uhrzeit von einer RTC (DS1307) und zeigt sie auf einem I2C-LCD (20x4). | [.ino](version18/time-read/time-read.ino) | [Code erklärt](version18/time-read/time-read-Erklaerung.md) |
 | [version18/waether-oled](version18/waether-oled/waether-oled.md) | Wetterstation mit DHT11, Thermistor und BMP085, Ausgabe seriell. Die OLED-Ausgabe ist auskommentiert. | [.ino](version18/waether-oled/waether-oled.ino) | [Code erklärt](version18/waether-oled/waether-oled-Erklaerung.md) |
 | [yun/light-alarm](yun/light-alarm/light-alarm.md) | Lichtalarm für den Arduino Yún mit Grove-Lichtsensor, zwei Tastern zum Scharfschalten und Ausschalten und zwei Status-LEDs. | [.ino](yun/light-alarm/light-alarm.ino) | [Code erklärt](yun/light-alarm/light-alarm-Erklaerung.md) |
-| [yun/light-alarm-web](yun/light-alarm-web/light-alarm-web.md) | Lichtalarm wie `light-alarm`, zusätzlich mit eigenem WLAN-Hotspot und einer Webseite zum Beobachten und Schalten. | [.ino](yun/light-alarm-web/light-alarm-web.ino) | [Code erklärt](yun/light-alarm-web/light-alarm-web-Erklaerung.md) |
+| [yun/light-alarm-web](yun/light-alarm-web/light-alarm-web.md) | Lichtalarm wie `light-alarm`, zusätzlich mit eigenem WLAN-Hotspot und einer Webseite zum Beobachten und Schalten. Aufruf im Hotspot: <http://192.168.240.1/arduino/alarm> | [.ino](yun/light-alarm-web/light-alarm-web.ino) | [Code erklärt](yun/light-alarm-web/light-alarm-web-Erklaerung.md) |
 
 ## Verkabelung allgemein
 

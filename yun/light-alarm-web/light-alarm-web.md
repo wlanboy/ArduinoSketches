@@ -4,6 +4,8 @@ Lichtalarm für den Arduino Yún mit eigenem WLAN-Hotspot und Webseite. Taster, 
 [light-alarm](../light-alarm/light-alarm.md). Zusätzlich lässt sich der Alarm mit dem Handy oder PC beobachten,
 einschalten und ausschalten.
 
+Im WLAN `Lichtalarm` ist die Webseite unter <http://192.168.240.1/arduino/alarm> erreichbar.
+
 ## Einrichten
 
 1. Im Sketch `HOTSPOT_PASSWORD` ändern. Das voreingestellte Passwort steht öffentlich im Repository.
@@ -28,7 +30,11 @@ verbinden, zuerst über USB einen anderen Sketch hochladen, zum Beispiel `light-
 
 ## Webseite
 
-Die Seite zeigt den Zustand und den Lichtwert und fragt beides laufend neu ab. Dahinter stehen diese Adressen:
+Die Webseite liegt unter <http://192.168.240.1/arduino/alarm>. Das Gerät muss dafür mit dem Hotspot des Yún
+verbunden sein. Ohne `/arduino/alarm` öffnet sich die Weboberfläche des Yún.
+
+Die Seite zeigt den Zustand und den Lichtwert und fragt beides laufend neu ab. Alle Adressen beginnen mit
+`http://192.168.240.1`:
 
 | Adresse | Wirkung |
 |---|---|
