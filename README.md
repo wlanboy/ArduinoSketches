@@ -20,6 +20,8 @@ bekannt, die Verkabelung.
 | [clock/time](clock/time/time.md) | Uhr für den Seeeduino Lotus mit RTC (DS1307) und 4-stelligem 7-Segment-Display (TM1637). | [.ino](clock/time/time.ino) |
 | [console/console-lcd-rgb-backlite](console/console-lcd-rgb-backlite/console-lcd-rgb-backlite.md) | Zeigt Texte vom PC auf einem Grove-RGB-LCD (16x2), die erste Ziffer (0-9) wählt die Farbe oder schaltet das Licht aus, `#` schaltet das Blinken um. | [.ino](console/console-lcd-rgb-backlite/console-lcd-rgb-backlite.ino) |
 | [game_of_life](game_of_life/game_of_life/game_of_life.md) | Conways Game of Life auf einer 8x8-LED-Matrix (Adafruit LED Backpack). | [.ino](game_of_life/game_of_life/game_of_life.ino) |
+| [games/matrix-dice](games/matrix-dice/matrix-dice.md) | Würfel, Münzwurf und Lotto auf einer 8x8-LED-Matrix mit Rollanimation, bedient über einen Taster, Verlauf und Statistik auf einem Grove-LCD mit RGB-Backlight. | [.ino](games/matrix-dice/matrix-dice.ino) |
+| [games/reaction-duel](games/reaction-duel/reaction-duel.md) | Reaktionstest allein oder zu zweit mit Ampel-LEDs, Fehlstart-Erkennung und Bestzeit im EEPROM, Anzeige auf 7-Segment-Display (TM1637) und Grove-RGB-LCD. | [.ino](games/reaction-duel/reaction-duel.ino) |
 | [i2c_eeprom](i2c_eeprom/i2c_eeprom.md) | Testet ein I2C-EEPROM: Größe ermitteln, Inhalt auslesen und die ersten 320 Bytes löschen. | [.ino](i2c_eeprom/i2c_eeprom.ino) |
 | [lcd_command](lcd_command/lcd_command.md) | Beschreibt ein I2C-LCD (20x4) über serielle Kommandos per CmdMessenger. | [.ino](lcd_command/lcd_command.ino) |
 | [lcd_rom](lcd_rom/lcd_rom.md) | Grove-RGB-LCD, dessen zwei Zeilen per CmdMessenger gesetzt und in einem I2C-EEPROM gespeichert werden. | [.ino](lcd_rom/lcd_rom.ino) |
@@ -56,14 +58,14 @@ unterscheiden sich über ihre Adresse.
 ### Benötigte Bibliotheken
 
 * [CmdMessenger](https://github.com/thijse/Arduino-CmdMessenger): serielles Kommandoprotokoll (lcd_command, lcd_rom, rf_sender)
-* [Grove_LCD_RGB_Backlight](https://github.com/Seeed-Studio/Grove_LCD_RGB_Backlight) (`rgb_lcd.h`): RGB-LCD von Grove (lcd_rom, rtc-timer-lcd, console-lcd-rgb-backlite, lcd-radio)
-* [Grove_4Digital_Display](https://github.com/Seeed-Studio/Grove_4Digital_Display) (`TM1637.h`): 4-stelliges 7-Segment-Display (rtc-timer-lcd)
+* [Grove_LCD_RGB_Backlight](https://github.com/Seeed-Studio/Grove_LCD_RGB_Backlight) (`rgb_lcd.h`): RGB-LCD von Grove (lcd_rom, rtc-timer-lcd, console-lcd-rgb-backlite, lcd-radio, reaction-duel, matrix-dice)
+* [Grove_4Digital_Display](https://github.com/Seeed-Studio/Grove_4Digital_Display) (`TM1637.h`): 4-stelliges 7-Segment-Display (clock/time, rtc-timer-lcd, reaction-duel)
 * [RTC_DS1307](https://github.com/Seeed-Studio/RTC_DS1307) (`DS1307.h`): Echtzeituhr (time-read, rtc-timer-lcd, lcd-4lines-serial-button)
 * [I2C_EEPROM](https://github.com/RobTillaart/I2C_EEPROM): I2C-EEPROM-Zugriff (i2c_eeprom, lcd_rom)
 * [LiquidCrystal_I2C](https://github.com/johnrickman/LiquidCrystal_I2C): I2C-LCD-Ansteuerung (lcd_command, rf_receiver, time-read, i2x-4lcd-button, lcd-4lines-serial-button, rnd-lcd-otp-checker)
 * [TimerOne](https://github.com/PaulStoffregen/TimerOne): Timer-Interrupts (rtc-timer-lcd, time-read)
 * [VirtualWire](https://www.airspayce.com/mikem/arduino/VirtualWire/): 433-MHz-Funkübertragung (rf_receiver, rf_sender)
-* [Adafruit LED Backpack](https://github.com/adafruit/Adafruit-LED-Backpack-Library) und [Adafruit GFX](https://github.com/adafruit/Adafruit-GFX-Library): LED-Matrix-Ansteuerung (game_of_life, led-matrix-duo)
+* [Adafruit LED Backpack](https://github.com/adafruit/Adafruit-LED-Backpack-Library) und [Adafruit GFX](https://github.com/adafruit/Adafruit-GFX-Library): LED-Matrix-Ansteuerung (game_of_life, led-matrix-duo, matrix-dice)
 * [Adafruit HT1632](https://github.com/adafruit/HT1632): HT1632-LED-Matrix (led-matrix-duo)
 * [Grove Temperature And Humidity Sensor](https://github.com/Seeed-Studio/Grove_Temperature_And_Humidity_Sensor) (`DHT.h`): DHT11 (waether-oled)
 * [Adafruit BMP085](https://github.com/adafruit/Adafruit-BMP085-Library) und [Adafruit Sensor](https://github.com/adafruit/Adafruit_Sensor): Luftdrucksensor BMP085 (waether-oled)
