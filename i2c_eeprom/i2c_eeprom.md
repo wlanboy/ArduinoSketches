@@ -6,7 +6,8 @@ Testprogramm für ein externes I2C-EEPROM (z. B. 24LC256) an Adresse `0x50`.
 
 Der Sketch läuft einmal in `setup()` durch und gibt alles über den seriellen Monitor (9600 Baud) aus:
 
-1. Er ermittelt die Größe des EEPROMs und gibt sie in KB aus.
+1. Er ermittelt die Größe des EEPROMs und gibt sie in Bytes aus, beim 24LC256 also 32768. `0` heißt, dass
+   der Sketch die Größe nicht bestimmen konnte, zum Beispiel weil kein EEPROM antwortet.
 2. Er liest die ersten 320 Bytes und gibt sie in Zeilen zu je 10 Bytes aus.
 3. Er überschreibt diese 320 Bytes mit Nullen, in Blöcken zu 10 Bytes.
 4. Er liest den Bereich noch einmal aus, damit man das Ergebnis prüfen kann.

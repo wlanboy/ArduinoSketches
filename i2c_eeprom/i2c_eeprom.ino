@@ -7,15 +7,16 @@ uint32_t totals = 0;
 
 void setup() 
 {
+  Wire.begin(); // I2C_eeprom::begin() startet den Bus nicht selbst
   ee.begin();
 
   Serial.begin(9600);
 
   Serial.println("\nTEST: determine size");
-  int size = ee.determineSize();
+  uint32_t size = ee.determineSize(); // Groesse in Bytes, 0 = unbekannt
   Serial.print("SIZE: ");
   Serial.print(size);
-  Serial.println(" KB");
+  Serial.println(" Bytes");
 
   int len= 320;
 
