@@ -10,7 +10,7 @@ uint8_t currentLine = 0;
 
 DS1307 clock;
 
-unsigned char Update;
+volatile unsigned char Update = OFF;
 unsigned char second;
 unsigned char minute = 0;
 unsigned char lastminutes = 100;
