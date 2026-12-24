@@ -1,7 +1,22 @@
 # umwelt
 
-Liest alle 10 Sekunden Temperatur, Luftdruck und Luftfeuchtigkeit und gibt die Werte über die serielle Konsole
-aus. Die erste Messung kommt etwa eine Sekunde nach dem Start.
+Misst auf Befehl Temperatur, Luftdruck und Luftfeuchtigkeit und gibt die Werte über die serielle Konsole aus.
+Eine Messung lässt sich speichern und später wieder anzeigen.
+
+## Befehle
+
+| Zeichen | Wirkung |
+|---|---|
+| `#` | misst und gibt die Werte aus |
+| `+` | misst, speichert die Messung und gibt sie aus. Eine ältere gespeicherte Messung wird überschrieben. |
+| `-` | gibt die gespeicherte Messung aus, sie bleibt dabei erhalten |
+
+Andere Zeichen und Zeilenenden ignoriert der Sketch. Ein Befehl wirkt frühestens etwa drei Sekunden nach dem
+Start, weil beim Öffnen des seriellen Monitors erst der Bootloader läuft.
+
+Die gespeicherte Messung geht bei einem Reset oder ohne Strom verloren. Auch beim Öffnen des seriellen Monitors
+startet der Uno neu, der Monitor muss also zwischen `+` und `-` offen bleiben. Der Feuchtesensor liefert höchstens alle 2 Sekunden einen neuen Wert, bei
+schnelleren Abfragen kommt sein letztes Ergebnis noch einmal.
 
 ## Ausgabe
 
@@ -12,6 +27,9 @@ Temperatur (A0):  21.4 C
 BMP180:           21.8 C, 1013.2 hPa
 Luftfeuchte (D2): 45.0 %, 22.0 C
 ```
+
+Bei `+` steht darüber `Gespeichert:`, bei `-` steht dort `Gespeicherte Messung:`. Ist noch nichts gespeichert,
+antwortet `-` mit `Nichts gespeichert`.
 
 Der Luftdruck gilt für den Standort und ist nicht auf Meereshöhe umgerechnet. Wetterdienste geben meist den
 umgerechneten Wert an, der höher liegt.
@@ -37,7 +55,6 @@ Arduino. Das Adafruit-Board mit dem BMP180 wird an `VIN` mit 5 V versorgt, nicht
 |---|---|
 | `DHT_TYPE` | `DHT11` für den blauen Grove-Sensor, `DHT22` für den weißen (Pro) |
 | `THERMISTOR_B` | 3975 für Version 1.0 des Temperatursensors, 4250 für 1.1, 4275 für 1.2. Die Version steht auf der Platine. |
-| `INTERVAL_MS` | Abstand der Messungen in Millisekunden, mindestens 3000 |
 
 ## Board
 
