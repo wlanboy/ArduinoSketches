@@ -418,7 +418,7 @@ void updateLed() {
   if (pet.state == ASLEEP) {
     uint16_t phase = now / 8 % 512;       // Ein Atemzug dauert rund 4 Sekunden
     if (phase > 255) phase = 511 - phase;
-    level = phase * phase / 512;          // Quadratisch, das wirkt für das Auge gleichmäßiger
+    level = phase * phase / 255;          // Quadratisch, das wirkt für das Auge gleichmäßiger
   } else if (pet.state == AWAKE) {
     if (activity == PLAY) level = now / 100 % 2 ? 255 : 0;
     else if (wasLow) level = now % 2000 < 80 || (now % 2000 >= 200 && now % 2000 < 280) ? 255 : 0;
