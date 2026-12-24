@@ -14,7 +14,7 @@ rgb_lcd lcd;
 
 int8_t TimeDisp[] = {0x00, 0x00, 0x00, 0x00};
 unsigned char ClockPoint = 1;
-unsigned char Update;
+volatile unsigned char Update = OFF;
 unsigned char halfsecond = 0;
 unsigned char second;
 unsigned char minute = 0;
@@ -97,6 +97,7 @@ void TimeUpdate(void)
   tm1637.display(TimeDisp);
 
   if (lastminutes != minute) {
+    lcd.clear(); // Reste laengerer alter Texte entfernen
     lcd.setCursor(0, 0);
     char buffer[16];
     sprintf(buffer, "%d.%d.%d", days, month, year);
