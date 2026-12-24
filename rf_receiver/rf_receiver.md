@@ -6,7 +6,9 @@ Empfänger für Textnachrichten über ein 433-MHz-Funkmodul. Das Gegenstück ist
 
 Der Sketch empfängt mit der Bibliothek VirtualWire bei 2000 Bit/s. Jede Nachricht mit gültiger Prüfsumme
 schreibt er in die nächste Zeile eines 20x4-LCD (I2C, Adresse `0x27`) und gibt sie zusätzlich seriell mit
-9600 Baud aus. Nach Zeile 4 beginnt er wieder bei Zeile 1, ohne das LCD zu löschen.
+9600 Baud aus. Vorher löscht er die Zeile, damit von einer längeren Nachricht nichts stehen bleibt. Vom Text
+zeigt das LCD höchstens die ersten 20 Zeichen, seriell kommt er vollständig. Nach Zeile 4 beginnt der Sketch
+wieder bei Zeile 1.
 
 ## Verkabelung
 

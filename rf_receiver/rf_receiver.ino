@@ -31,11 +31,18 @@ void loop()
 }
 
 int line = 0;
+const int LCD_COLS = 20;
 
 void writeLCD(String message)
 {
+  // clear the line first, otherwise a shorter message leaves the end of the previous one visible
   lcd.setCursor(0, line);
-  lcd.print(message);
+  for (int i = 0; i < LCD_COLS; i++) {
+    lcd.print(' ');
+  }
+  // longer messages would continue in another row of the display
+  lcd.setCursor(0, line);
+  lcd.print(message.substring(0, LCD_COLS));
   line++;
   if (line > 3) {
     line = 0;
