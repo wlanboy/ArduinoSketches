@@ -73,13 +73,15 @@ braucht keine zusätzliche Boardverwalter-URL.
 2. Nach `Arduino AVR Boards` suchen und das Paket von Arduino installieren, falls es noch fehlt.
 3. Den Arduino per USB anschließen.
 4. Unter *Werkzeuge > Board > Arduino AVR Boards* den Eintrag *Arduino Uno* wählen, für die Sketches unter
-   `yun` den Eintrag *Arduino Yún*.
+   `yun` den Eintrag *Arduino Yún*. Die Sketches unter `clock` sind für den Seeeduino Lotus geschrieben, sein
+   Board-Paket beschreibt der nächste Abschnitt.
 5. Unter *Werkzeuge > Port* den Port des Arduino wählen, zum Beispiel `/dev/ttyACM0`.
 
 ### Boards anderer Hersteller
 
-Boards von SparkFun, Adafruit und Seeed Studio findet die Board-Verwaltung erst mit einer zusätzlichen URL. Für
-die Sketches in diesem Repository ist das nicht nötig.
+Boards von SparkFun, Adafruit und Seeed Studio findet die Board-Verwaltung erst mit einer zusätzlichen URL. Von
+den Sketches in diesem Repository brauchen nur die unter `clock` eine davon. Der Seeeduino Lotus steht in der
+Liste „Seeed Studio (Legacy)“ im Paket *Seeeduino AVR*.
 
 | Liste | Boards (Auswahl) |
 |---|---|
@@ -115,17 +117,18 @@ die Sketches zu installieren, die man benutzen will.
 | LiquidCrystal I2C | Frank de Brabander | `LiquidCrystal_I2C.h` | lcd_command, rf_receiver, i2x-4lcd-button, lcd-4lines-serial-button, time-read, rnd-lcd-otp-checker, lcd-tamagotchi |
 | I2C_EEPROM | Rob Tillaart | `I2C_eeprom.h` | i2c_eeprom, lcd_rom |
 | TimerOne | Stoyko Dimitrov u. a. | `TimerOne.h` | rtc-timer-lcd, time-read |
-| Grove - LCD RGB Backlight | Seeed Studio | `rgb_lcd.h` | lcd_rom, rtc-timer-lcd |
-| Grove - RTC DS1307 | Seeed Studio | `DS1307.h` | lcd-4lines-serial-button, rtc-timer-lcd, time-read |
-| Grove 4-Digit Display | Seeed Studio | `TM1637.h` | rtc-timer-lcd |
-| Grove Temperature And Humidity Sensor | Seeed Studio | `DHT.h` | waether-oled |
-| Adafruit LED Backpack Library | Adafruit | `Adafruit_LEDBackpack.h` | game_of_life, led-matrix-duo |
-| Adafruit GFX Library | Adafruit | `Adafruit_GFX.h` | led-matrix-duo |
+| Grove - LCD RGB Backlight | Seeed Studio | `rgb_lcd.h` | lcd_rom, rtc-timer-lcd, console-lcd-rgb-backlite, lcd-radio, reaction-duel, matrix-dice |
+| Grove - RTC DS1307 | Seeed Studio | `DS1307.h` | time, lcd-4lines-serial-button, rtc-timer-lcd, time-read |
+| Grove 4-Digit Display | Seeed Studio | `TM1637.h` | time, rtc-timer-lcd, reaction-duel |
+| Grove Temperature And Humidity Sensor | Seeed Studio | `DHT.h` | waether-oled, umwelt |
+| Adafruit LED Backpack Library | Adafruit | `Adafruit_LEDBackpack.h` | game_of_life, led-matrix-duo, matrix-dice |
+| Adafruit GFX Library | Adafruit | `Adafruit_GFX.h` | led-matrix-duo, matrix-dice |
 | HT1632 | Adafruit | `Adafruit_HT1632.h` | led-matrix-duo |
-| Adafruit BMP085 Library | Adafruit | `Adafruit_BMP085.h` | waether-oled |
+| Adafruit BMP085 Library | Adafruit | `Adafruit_BMP085.h` | waether-oled, umwelt |
 | Adafruit Unified Sensor | Adafruit | `Adafruit_Sensor.h` | waether-oled |
 
-`Wire.h` gehört zum Board-Paket. Clabber, 2buttons-3leds, empty und light-alarm brauchen keine zusätzlichen Bibliotheken.
+`Wire.h` und `EEPROM.h` gehören zum Board-Paket. Clabber, display_scan, i2c_scan, 2buttons-3leds, empty und
+light-alarm brauchen keine zusätzlichen Bibliotheken.
 
 ### Abhängigkeiten und weitere Bibliotheken
 

@@ -54,7 +54,11 @@ unterscheiden sich über ihre Adresse.
 |---|---|
 | FM-Radio (RDA5807) | `0x10` |
 | LCD mit I2C-Adapter (PCF8574) | `0x27` |
+| Grove-RGB-LCD, Farbe (ab Version 5) | `0x30` |
+| Grove-RGB-LCD, Text | `0x3E` |
 | I2C-EEPROM (24LCxx) | `0x50` |
+| Grove-RGB-LCD, Farbe (bis Version 4) | `0x62` |
+| Echtzeituhr DS1307 | `0x68` |
 | Adafruit LED Backpack 8x8 | `0x70` |
 | Luftdrucksensor BMP085/BMP180 | `0x77` |
 
@@ -68,7 +72,7 @@ unterscheiden sich über ihre Adresse.
 * [CmdMessenger](https://github.com/thijse/Arduino-CmdMessenger): serielles Kommandoprotokoll (lcd_command, lcd_rom, rf_sender)
 * [Grove_LCD_RGB_Backlight](https://github.com/Seeed-Studio/Grove_LCD_RGB_Backlight) (`rgb_lcd.h`): RGB-LCD von Grove (lcd_rom, rtc-timer-lcd, console-lcd-rgb-backlite, lcd-radio, reaction-duel, matrix-dice)
 * [Grove_4Digital_Display](https://github.com/Seeed-Studio/Grove_4Digital_Display) (`TM1637.h`): 4-stelliges 7-Segment-Display (clock/time, rtc-timer-lcd, reaction-duel)
-* [RTC_DS1307](https://github.com/Seeed-Studio/RTC_DS1307) (`DS1307.h`): Echtzeituhr (time-read, rtc-timer-lcd, lcd-4lines-serial-button)
+* [RTC_DS1307](https://github.com/Seeed-Studio/RTC_DS1307) (`DS1307.h`): Echtzeituhr (clock/time, time-read, rtc-timer-lcd, lcd-4lines-serial-button)
 * [I2C_EEPROM](https://github.com/RobTillaart/I2C_EEPROM): I2C-EEPROM-Zugriff (i2c_eeprom, lcd_rom)
 * [LiquidCrystal_I2C](https://github.com/johnrickman/LiquidCrystal_I2C): I2C-LCD-Ansteuerung (lcd_command, rf_receiver, time-read, i2x-4lcd-button, lcd-4lines-serial-button, rnd-lcd-otp-checker, lcd-tamagotchi)
 * [TimerOne](https://github.com/PaulStoffregen/TimerOne): Timer-Interrupts (rtc-timer-lcd, time-read)
