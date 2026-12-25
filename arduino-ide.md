@@ -127,7 +127,7 @@ die Sketches zu installieren, die man benutzen will.
 | Adafruit BMP085 Library | Adafruit | `Adafruit_BMP085.h` | waether-oled, umwelt |
 | Adafruit Unified Sensor | Adafruit | `Adafruit_Sensor.h` | waether-oled |
 
-`Wire.h` und `EEPROM.h` gehören zum Board-Paket. Clabber, display_scan, i2c_scan, 2buttons-3leds, empty und
+`Wire.h` und `EEPROM.h` gehören zum Board-Paket. Clabber, display_scan, i2c_scan, 2buttons-3leds, empty, morse und
 light-alarm brauchen keine zusätzlichen Bibliotheken.
 
 ### Abhängigkeiten und weitere Bibliotheken
