@@ -1,0 +1,106 @@
+# ArduinoSketches
+
+> Sammlung von 29 Arduino-Sketches für Sensoren, Displays, Funkmodule und kleine Spiele. Die meisten laufen auf dem Arduino Uno, die unter `clock` auf dem Seeeduino Lotus und die unter `yun` auf dem Arduino Yún. Ein Skript kompiliert alle Sketches mit festen Versionen von `arduino-cli`, Board-Paketen und Bibliotheken, lokal und in GitHub Actions.
+
+Boards:
+
+- `clock/*` ist für den Seeeduino Lotus (FQBN `Seeeduino:avr:Lotus`, Paket „Seeeduino AVR“ aus der Legacy-Boardverwalter-URL von Seeed), `yun/*` für den Arduino Yún (`arduino:avr:yun`), alles andere für den Arduino Uno (`arduino:avr:uno`). Diese Zuordnung steht im `case` der Funktion `compile` in `ci/compile.sh`.
+- Die Sketches unter `version18` nutzen überwiegend Grove-Module.
+- Beim Uno liegt I2C auf A4 (SDA) und A5 (SCL). Die I2C-Adressen der verwendeten Bausteine stehen im README.
+- Alle Sketches mit serieller Ausgabe nutzen 9600 Baud.
+
+Dateien je Sketch:
+
+- Jeder Sketch hat einen eigenen Ordner. Darin liegen `<name>.ino`, `<name>.md` (Programm und, soweit bekannt, Verkabelung) und `<name>-Erklaerung.md` (Code Schritt für Schritt, auch für Leser ohne Programmiererfahrung). Der Ordner heißt bei allen vorhandenen Sketches wie die `.ino`-Datei.
+- Die Sketch-`.md` enthält meist eine Verkabelungstabelle und bei Bedarf einen Abschnitt `## Board`.
+
+Kompilieren:
+
+- `ci/compile.sh` kompiliert alle Sketches, `ci/compile.sh clock/time version18/empty` nur die genannten Ordner, `ci/compile.sh --changed master` nur die gegenüber `master` geänderten (ab dem gemeinsamen Vorgänger, auch nicht committete und neue Dateien). Ausgabe je Sketch `OK` oder `FEHLER` mit Compiler-Meldung, Exit-Code 1 bei einem Fehler.
+- Voraussetzungen: Linux x86_64, `git` ab 2.30, `curl`, `unzip`. Die Arduino IDE ist nicht nötig, ihre Installation bleibt unberührt.
+- Beim ersten Lauf und nach jeder Änderung an `compile.sh` lädt das Skript `arduino-cli` 1.6.1, die Cores `arduino:avr@1.8.8` und `Seeeduino:avr@1.3.0` und die Bibliotheken nach `~/.cache/arduino-sketches-ci` (anderer Ordner über `CI_DIR`). Das Protokoll je Sketch liegt dort unter `build/<ordner_mit_unterstrichen>/log`.
+- Bei `--changed` lösen `.md`-Dateien keinen Build aus. Ändert sich `ci/compile.sh` oder `.github/workflows/compile.yml`, werden alle Sketches kompiliert.
+- Der Workflow `.github/workflows/compile.yml` läuft bei Pull Requests (`--changed HEAD^1`) und von Hand über `workflow_dispatch` mit einer Ordnerliste (leer heißt alle). Einen Push-Trigger gibt es nicht. Den Cache von `master` nutzen Pull Requests erst, nachdem der Workflow nach einer Änderung an `compile.sh` einmal von Hand auf `master` gelaufen ist.
+- Für die Arduino IDE 2 unter Linux beschreibt `arduino-ide.md` Installation, AppArmor-Profil, Gruppe `dialout`, Board-Pakete und Bibliotheken. `ide.sh` installiert eine feste IDE-Version (2.3.11) als AppImage mit SHA256-Prüfung, Icon und Startmenü-Eintrag.
+
+Bibliotheken:
+
+- `LIBRARIES` in `ci/compile.sh` führt mit fester Version die Bibliotheken `Adafruit BMP085 Library`, `Adafruit BusIO`, `Adafruit GFX Library`, `Adafruit LED Backpack Library`, `Adafruit Unified Sensor`, `Bridge`, `CmdMessenger`, `Grove - LCD RGB Backlight`, `Grove - RTC DS1307`, `Grove 4-Digit Display`, `Grove Temperature And Humidity Sensor`, `HT1632`, `I2C_EEPROM`, `LiquidCrystal I2C` und `TimerOne`.
+- VirtualWire 1.27 (für `rf_receiver`, `rf_sender`) fehlt im Bibliotheksverwalter. Das Skript lädt sie als ZIP und prüft die SHA256-Summe.
+- `TM1637.h`, `DS1307.h` und `DHT.h` müssen aus den Bibliotheken von Seeed Studio kommen. Gleichnamige Header von avishorp oder Adafruit haben eine andere API, die „DHT sensor library“ von Adafruit führt bei `waether-oled` zu `'class DHT' has no member named 'readTempAndHumidity'`.
+- `Wire.h` und `EEPROM.h` gehören zum Board-Paket. `SeeedOLED.h` ist in `waether-oled` auskommentiert und steht nicht im CI.
+
+Regeln für neue Sketches:
+
+- Eigenen Ordner anlegen, darin `.ino`, gleichnamige `.md` und `-Erklaerung.md`. Als Grundgerüst dient `version18/empty`.
+- Der Ordner bestimmt das Board, unter `clock` ist es der Seeeduino Lotus, unter `yun` der Arduino Yún, sonst der Uno. Ein anderes Board für einen Ordner braucht eine neue Zeile im `case` von `compile`, ein neues Board-Paket einen Eintrag in `CORES` und gegebenenfalls in `ARDUINO_BOARD_MANAGER_ADDITIONAL_URLS`.
+- Das Skript findet neue Sketches selbst. Eine neue Bibliothek kommt mit Version in `LIBRARIES`, zum Beispiel `"TimerOne@1.1.1"`. Das Skript installiert mit `--no-deps`, deshalb gehören auch Abhängigkeiten in die Liste (wie Adafruit BusIO).
+- Neue Sketches kommen in die Tabelle „Inhalt“ im README. Neue Bibliotheken kommen in die Liste im README und in die Tabelle in `arduino-ide.md`, beide nennen die Sketches, die sie nutzen.
+
+Abweichungen zwischen Doku und Dateien:
+
+- `arduino-ide.md` sagt, Clabber kompiliere nicht, weil `prevButton` und `getcap()` fehlen. `Clabber/Clabber.ino` enthält beide Namen nicht mehr.
+- Das README nennt Adafruit Unified Sensor auch für `umwelt`. `umwelt.ino` bindet `Adafruit_Sensor.h` nicht ein, `arduino-ide.md` nennt nur `waether-oled`.
+- `arduino-ide.md` legt das AppImage unter `~/Applications/arduino-ide.AppImage` ab, gibt die Sandbox über ein AppArmor-Profil für genau diesen Pfad frei und erwähnt, dass Arduino von `--no-sandbox` abrät. `ide.sh` legt das AppImage mit Versionsnummer im Namen ab und startet es im Desktop-Eintrag mit `--no-sandbox`. Keine Doku verweist auf `ide.sh`.
+
+## Docs
+
+- [README.md](https://github.com/wlanboy/ArduinoSketches/blob/master/README.md): Übersicht aller Sketches, I2C-Adressen, benötigte Bibliotheken, CI
+- [arduino-ide.md](https://github.com/wlanboy/ArduinoSketches/blob/master/arduino-ide.md): Arduino IDE 2 unter Linux, Boards, Bibliotheken mit Autor und Header, VirtualWire als ZIP
+- [ci/compile.md](https://github.com/wlanboy/ArduinoSketches/blob/master/ci/compile.md): Aufruf, Ablauf und Anpassungen von `compile.sh`
+
+## Build und CI
+
+- [ci/compile.sh](https://github.com/wlanboy/ArduinoSketches/blob/master/ci/compile.sh): kompiliert Sketches mit festen Versionen, Board-Zuordnung je Ordner, Liste `LIBRARIES`
+- [.github/workflows/compile.yml](https://github.com/wlanboy/ArduinoSketches/blob/master/.github/workflows/compile.yml): Workflow „Sketches kompilieren“, läuft bei Pull Requests und per Handstart
+- [ide.sh](https://github.com/wlanboy/ArduinoSketches/blob/master/ide.sh): installiert die Arduino IDE als AppImage mit Startmenü-Eintrag
+
+## Sketches im Hauptordner (Arduino Uno)
+
+- [Clabber](https://github.com/wlanboy/ArduinoSketches/blob/master/Clabber/Clabber.md): Klatschschalter mit Geräuschsensor an A1, schaltet die LED an Pin 13
+- [i2c_eeprom](https://github.com/wlanboy/ArduinoSketches/blob/master/i2c_eeprom/i2c_eeprom.md): I2C-EEPROM testen, auslesen, die ersten 320 Bytes löschen
+- [lcd_command](https://github.com/wlanboy/ArduinoSketches/blob/master/lcd_command/lcd_command.md): I2C-LCD (20x4) über serielle Kommandos (CmdMessenger)
+- [lcd_rom](https://github.com/wlanboy/ArduinoSketches/blob/master/lcd_rom/lcd_rom.md): Grove-RGB-LCD, Zeilen per CmdMessenger gesetzt und im I2C-EEPROM gespeichert
+- [morse](https://github.com/wlanboy/ArduinoSketches/blob/master/morse/morse.md): Text als Morsezeichen ausgeben, getastete Zeichen dekodieren
+- [rf_receiver](https://github.com/wlanboy/ArduinoSketches/blob/master/rf_receiver/rf_receiver.md): 433-MHz-Empfänger (VirtualWire) mit Anzeige auf I2C-LCD
+- [rf_sender](https://github.com/wlanboy/ArduinoSketches/blob/master/rf_sender/rf_sender.md): 433-MHz-Sender (VirtualWire) für Texte vom PC
+- [umwelt](https://github.com/wlanboy/ArduinoSketches/blob/master/umwelt/umwelt.md): Temperatur, Luftdruck (BMP180) und Luftfeuchtigkeit (DHT11) auf Befehl
+
+## Sketches in Unterordnern (Arduino Uno)
+
+- [console/console-lcd-rgb-backlite](https://github.com/wlanboy/ArduinoSketches/blob/master/console/console-lcd-rgb-backlite/console-lcd-rgb-backlite.md): serielle Texte auf Grove-RGB-LCD, Farbe über die erste Ziffer
+- [game_of_life](https://github.com/wlanboy/ArduinoSketches/blob/master/game_of_life/game_of_life/game_of_life.md): Game of Life auf 8x8-LED-Matrix (Adafruit LED Backpack)
+- [games/lcd-tamagotchi](https://github.com/wlanboy/ArduinoSketches/blob/master/games/lcd-tamagotchi/lcd-tamagotchi.md): Haustier auf I2C-LCD (20x4) mit Taster, Buzzer und Spielstand im EEPROM
+- [games/matrix-dice](https://github.com/wlanboy/ArduinoSketches/blob/master/games/matrix-dice/matrix-dice.md): Würfel, Münzwurf und Lotto auf 8x8-Matrix, Statistik auf Grove-RGB-LCD
+- [games/reaction-duel](https://github.com/wlanboy/ArduinoSketches/blob/master/games/reaction-duel/reaction-duel.md): Reaktionstest für ein oder zwei Spieler mit TM1637 und Grove-RGB-LCD
+- [radio/lcd-radio](https://github.com/wlanboy/ArduinoSketches/blob/master/radio/lcd-radio/lcd-radio.md): FM-Radio (RDA5807) mit Taster, Drehregler und Grove-RGB-LCD
+- [random/rnd-lcd-otp-checker](https://github.com/wlanboy/ArduinoSketches/blob/master/random/rnd-lcd-otp-checker/rnd-lcd-otp-checker.md): Einmalpasswort aus analogem Rauschen auf I2C-LCD, Prüfung über die serielle Konsole
+
+## clock (Seeeduino Lotus)
+
+- [clock/display_scan](https://github.com/wlanboy/ArduinoSketches/blob/master/clock/display_scan/display_scan.md): sucht das TM1637-Display an D2 bis D9
+- [clock/i2c_scan](https://github.com/wlanboy/ArduinoSketches/blob/master/clock/i2c_scan/i2c_scan.md): listet die Adressen am I2C-Bus und meldet blockierte Leitungen
+- [clock/time](https://github.com/wlanboy/ArduinoSketches/blob/master/clock/time/time.md): Uhr mit RTC (DS1307) und TM1637-Display
+
+## version18 (Arduino Uno, Grove-Module)
+
+- [version18/empty](https://github.com/wlanboy/ArduinoSketches/blob/master/version18/empty/empty.md): leeres Grundgerüst für neue Sketches
+- [version18/2buttons-3leds](https://github.com/wlanboy/ArduinoSketches/blob/master/version18/2buttons-3leds/2buttons-3leds.md): zwei Taster schalten zwischen drei LEDs weiter
+- [version18/i2x-4lcd-button](https://github.com/wlanboy/ArduinoSketches/blob/master/version18/i2x-4lcd-button/i2x-4lcd-button.md): zählt Tastendrücke auf I2C-LCD (20x4)
+- [version18/lcd-4lines-serial-button](https://github.com/wlanboy/ArduinoSketches/blob/master/version18/lcd-4lines-serial-button/lcd-4lines-serial-button.md): serielle Texte und RTC-Zeit auf I2C-LCD, Taster für die Beleuchtung
+- [version18/led-matrix-duo](https://github.com/wlanboy/ArduinoSketches/blob/master/version18/led-matrix-duo/led-matrix-duo.md): HT1632- und 8x8-LED-Matrix mit Text und Laufschrift
+- [version18/rtc-timer-lcd](https://github.com/wlanboy/ArduinoSketches/blob/master/version18/rtc-timer-lcd/rtc-timer-lcd.md): Uhr mit RTC, TM1637 und RGB-LCD, getaktet über TimerOne
+- [version18/time-read](https://github.com/wlanboy/ArduinoSketches/blob/master/version18/time-read/time-read.md): Datum und Uhrzeit von der RTC auf I2C-LCD
+- [version18/waether-oled](https://github.com/wlanboy/ArduinoSketches/blob/master/version18/waether-oled/waether-oled.md): Wetterstation mit DHT11, Thermistor und BMP085, OLED-Ausgabe auskommentiert
+
+## yun (Arduino Yún)
+
+- [yun/light-alarm](https://github.com/wlanboy/ArduinoSketches/blob/master/yun/light-alarm/light-alarm.md): Lichtalarm mit Lichtsensor, zwei Tastern und zwei Status-LEDs
+- [yun/light-alarm-web](https://github.com/wlanboy/ArduinoSketches/blob/master/yun/light-alarm-web/light-alarm-web.md): Lichtalarm mit eigenem WLAN-Hotspot und Webseite unter `http://192.168.240.1/arduino/alarm`
+- [yun/light-alarm-mailbox](https://github.com/wlanboy/ArduinoSketches/blob/master/yun/light-alarm-mailbox/light-alarm-mailbox.md): wie `light-alarm-web`, zusätzlich Speicher für bis zu 10 Nachrichten
+
+## Optional
+
+- [LICENSE](https://github.com/wlanboy/ArduinoSketches/blob/master/LICENSE): Lizenz des Repos
+- [Arduino Web Editor](https://create.arduino.cc/editor): im README verlinkter Online-Editor
+- [.gitignore](https://github.com/wlanboy/ArduinoSketches/blob/master/.gitignore): schließt Build-Artefakte und einen lokalen Ordner `libraries/` aus
