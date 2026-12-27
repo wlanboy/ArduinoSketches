@@ -19,6 +19,7 @@ LIBRARIES=(
   "Adafruit BusIO@1.17.4"
   "Adafruit GFX Library@2.0.1"
   "Adafruit LED Backpack Library@1.5.1"
+  "Adafruit NeoPixel@1.16.0"
   "Adafruit Unified Sensor@1.2.0"
   "Bridge@1.7.0"
   "CmdMessenger@5.0.0"
